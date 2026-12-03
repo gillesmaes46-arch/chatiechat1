@@ -23,7 +23,7 @@ button,input{font:inherit}[hidden]{display:none!important}
 .chathead{padding:20px 27px;border-bottom:1px solid var(--line);min-height:88px}.chathead h1{font-size:22px;letter-spacing:-.4px;margin:0 0 2px}.chathead p{margin:0;color:var(--muted);font-size:13px}
 .messages{flex:1;overflow:auto;padding:27px 30px;display:flex;background:linear-gradient(#fbfcff,#f6f9fe)}
 .empty{margin:auto;text-align:center;color:var(--muted);max-width:340px}.empty .bubble{font-size:36px;width:82px;height:82px;display:grid;place-items:center;border-radius:26px;background:#eaf3ff;margin:0 auto 15px}.empty h2{color:var(--ink);font-size:21px;letter-spacing:-.3px;margin:8px 0}
-.toast{display:none;padding:10px 18px;font-size:13px;border-bottom:1px solid var(--line)}.toast.info{background:#eaf3ff;color:#176bc4}.toast.err{background:#fff0f0;color:#b43b3b}.toast.ok{background:#e9f9f1;color:#1d7a52}
+.toast{display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;max-width:min(560px,92vw);padding:10px 18px;font-size:13px;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #1a2b4430}.toast.info{background:#eaf3ff;color:#176bc4}.toast.err{background:#fff0f0;color:#b43b3b}.toast.ok{background:#e9f9f1;color:#1d7a52}
 .overlay{position:fixed;inset:0;background:#10243b77;backdrop-filter:blur(5px);display:none;place-items:center;padding:18px;z-index:5}
 .modal{width:min(500px,100%);max-height:90vh;overflow:auto;background:white;border:1px solid #e5ebf4;border-radius:22px;padding:25px;box-shadow:0 25px 80px #10243d38}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);margin:0 0 14px;font-size:13px}
 .field{display:block;margin:12px 0 0;font-size:13px;font-weight:650;color:#40516b}
@@ -772,7 +772,8 @@ $('authForm').onsubmit=async e=>{
 // Toont de foto van gebruiker id in element e, of de reservetekst (letter/emoji) als er geen foto is.
 function paintAv(e,id,fb){
   const p=avatars[id];
-  if(p){e.textContent='';e.style.background='center/cover no-repeat url("'+db.storage.from('avatars').getPublicUrl(p).data.publicUrl+'")'}
+  if(p){const u=db.storage.from('avatars').getPublicUrl(p).data.publicUrl;e.textContent='';e.style.background='center/cover no-repeat url("'+u+'")';
+    const im=new Image();im.onerror=()=>{if(avatars[id]===p){e.textContent=fb;e.style.background='';console.warn('Profielfoto laadt niet:',u)}};im.src=u}
   else{e.textContent=fb;e.style.background=''}
 }
 function paintMe(){const a=$('myAvatar');if(a&&me)paintAv(a,me.id,'🐻')}
