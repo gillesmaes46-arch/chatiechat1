@@ -1,8 +1,15 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ChatieChat</title>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="YPmE-V2YTQarwy52V3WZW6aKX_lec60uEAL3N_BXvuY" /><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatieChat – gratis chatten met vrienden en in groepen</title>
+<meta name="description" content="ChatieChat is een gratis Nederlandstalige chat-app: praat privé met vrienden, maak groepschats, deel foto's en bestanden en vraag het aan de ingebouwde AI-assistent Chatie.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ChatieChat">
+<meta property="og:title" content="ChatieChat – gratis chatten met vrienden en in groepen">
+<meta property="og:description" content="Praat privé met vrienden, maak groepschats en deel foto's en bestanden. Gratis en in het Nederlands.">
+<meta name="theme-color" content="#2878d0">
 <style>
 :root{--blue:#2878d0;--blue2:#e8f1ff;--ink:#172334;--muted:#71819a;--line:#e4eaf3}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#dcecff 0,transparent 34%),radial-gradient(circle at 90% 92%,#e4eaff 0,transparent 32%),#f5f8fd;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);display:grid;place-items:center;padding:22px}
@@ -64,7 +71,7 @@ body.hasbar{padding-top:56px}body.hasbar .app{height:min(820px,calc(100vh - 100p
 #maint .box{max-width:460px}#maint .big{font-size:64px}#maint h1{font-size:26px;margin:8px 0}#maint p{color:var(--muted);margin:0 0 6px}#maint .btn{margin-top:14px}
 @media(max-width:680px){body.hasbar{padding-top:44px}body.hasbar .app{height:calc(100vh - 44px)}}
 </style></head>
-<body><div class="app">
+<body><noscript><h1>ChatieChat</h1><p>ChatieChat is een gratis Nederlandstalige chat-app. Chat privé met vrienden, maak groepen, deel foto's en bestanden en praat met de AI-assistent Chatie. Schakel JavaScript in om te chatten.</p></noscript><div class="app">
 <div class="top"><span class="bear" id="logo">🐻</span> ChatieChat<span class="dot" id="dot"></span></div>
 
 <!-- Inloggen / registreren -->
@@ -641,11 +648,11 @@ async function renderMaint(c){
   const ld=el('p','muted','Laden…');c.append(ld);
   const{data,error}=await db.rpc('get_site_status');ld.remove();
   if(error||!data){adminErr(c,error||{message:'Geen status gevonden (is 10-onderhoud.sql uitgevoerd?)'});return}
-  let st={...data};const info=el('div','msgbox');
+  let st={banner_on:false,banner_text:'',maintenance_on:false,maint_text:'',countdown_to:null,...data};const info=el('div','msgbox');
   const upd=()=>{const r=SS&&SS.countdown_to?remainMs():null;info.className='msgbox '+(SS.maintenance_on||(r!==null&&r<=0)?'err':'ok');
     info.textContent='Onderhoudsscherm: '+(SS.maintenance_on?'AAN':(r!==null&&r<=0?'AAN (timer is afgelopen)':'uit'))+' · Meldingbalk: '+(SS.banner_on?'aan':'uit')+' · Timer: '+(r===null?'niet actief':r>0?'nog '+fmtT(r):'afgelopen')};
   const save=async(patch,ok)=>{const n={...st,...patch};
-    const{data:d,error:e}=await db.rpc('admin_set_site_status',{p_banner_on:n.banner_on,p_banner_text:n.banner_text,p_maint_on:n.maintenance_on,p_maint_text:n.maint_text,p_countdown_to:n.countdown_to||null});
+    const{data:d,error:e}=await db.rpc('admin_set_site_status',{p_banner_on:!!n.banner_on,p_banner_text:n.banner_text||'',p_maint_on:!!n.maintenance_on,p_maint_text:n.maint_text||'',p_countdown_to:n.countdown_to||null});
     if(e){flash(nlRpc(e),'err');return false}st=d;SS=d;ssOff=new Date(d.now).getTime()-Date.now();applySite();upd();flash(ok||'Opgeslagen.','ok');return true};
   const iv=setInterval(()=>{if(!document.body.contains(info))clearInterval(iv);else upd()},1000);upd();
   c.append(info);
