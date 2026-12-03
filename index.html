@@ -39,18 +39,11 @@ button,input{font:inherit}[hidden]{display:none!important}
 .messages{flex-direction:column;gap:8px}.msg{max-width:75%;padding:10px 14px;border-radius:17px 17px 5px 17px;background:linear-gradient(135deg,#2878d0,#226dc3);color:#fff;align-self:flex-end;overflow-wrap:anywhere;white-space:pre-wrap}.msg.theirs{background:#fff;color:var(--ink);border:1px solid #dfe8f4;border-radius:17px 17px 17px 5px;align-self:flex-start}.msg small{display:block;opacity:.7;text-align:right;font-size:10px;margin-top:3px}
 .composer{display:flex;align-items:center;gap:11px;padding:15px 20px;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:1px solid #e0e7f0;background:#f8fafd;border-radius:16px;padding:13px 17px;outline:none}.composer input:focus{background:#fff;border-color:#82b5ef;box-shadow:0 0 0 4px #2878d014}.composer input:disabled{opacity:.6}.send{border:0;background:linear-gradient(145deg,#3289e2,#1767bf);color:#fff;border-radius:14px;width:45px;height:45px;font-size:19px;cursor:pointer}.send:disabled{opacity:.5;cursor:default}
 .convlabel{font-size:10px;font-weight:750;letter-spacing:1px;color:#8a98ad;padding:12px 9px 6px}.conv{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.conv small{display:block;font-weight:400;color:#8a98ad;font-size:11px;margin-left:32px;overflow:hidden;text-overflow:ellipsis}
-.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin-top:5px;outline:none;font:inherit;font-weight:400;min-height:110px;resize:vertical;color:var(--ink)}.field textarea:focus{border-color:#82b5ef;box-shadow:0 0 0 3px #2878d014}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.rep{padding:10px 0;border-top:1px solid #edf1f7;font-size:13px}.rep small{display:block;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.rep p{margin:4px 0;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}.convlabel{display:flex;align-items:center;justify-content:space-between}.plus{border:0;background:#e5edff;color:#176bc4;width:24px;height:24px;border-radius:8px;font-size:17px;line-height:1;cursor:pointer}.plus:hover{background:#d5e5ff}.modal{position:relative}.modal h2{padding-right:42px}.x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;border-radius:11px;background:#f0f3f8;color:#40516b;font-size:17px;line-height:1;cursor:pointer}.x:hover{background:#e3e9f2}
+.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin-top:5px;outline:none;font:inherit;font-weight:400;min-height:110px;resize:vertical;color:var(--ink)}.field textarea:focus{border-color:#82b5ef;box-shadow:0 0 0 3px #2878d014}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.rep{padding:10px 0;border-top:1px solid #edf1f7;font-size:13px}.rep small{display:block;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.rep p{margin:4px 0;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}.modal{position:relative}.modal h2{padding-right:42px}.x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;border-radius:11px;background:#f0f3f8;color:#40516b;font-size:17px;line-height:1;cursor:pointer}.x:hover{background:#e3e9f2}
 .code{font-weight:750;letter-spacing:2px;font-size:20px;text-align:center;padding:15px;background:#f3f7fd;border:1px solid #e5edf8;border-radius:13px;margin:12px 0}.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #edf1f7}.row b{flex:1;overflow-wrap:anywhere}.sm{padding:7px 11px;font-size:12px}.sec{font-size:11px;font-weight:750;letter-spacing:1px;color:#8a98ad;margin:16px 0 4px}
-@media(max-width:680px){.convlabel span,#convList .muted{display:none}.convlabel{justify-content:center}.conv small{display:none}body{padding:0}.app{height:100vh;min-height:0;border-radius:0;border:0}.top{height:60px;padding:0 15px}.side{width:70px;padding:10px 6px}.profile{justify-content:center;padding:8px 0 16px}.profile>div:last-child,.nav label,.sidefoot{display:none}.nav{text-align:center;padding:12px 4px}.nav span{width:auto}.chathead{padding:14px}.chathead h1{font-size:19px}.messages{padding:15px}}
-.stabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.swatches{display:flex;gap:9px;margin:8px 0 12px}.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cfd8e6;cursor:pointer}.swatch.on{box-shadow:0 0 0 3px var(--blue)}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #edf1f7}.srow input[type=checkbox]{width:20px;height:20px}.srow select{padding:7px;border:1px solid var(--line);border-radius:9px}.snote{font-size:12px;color:var(--muted);margin:10px 0 0}
-.msg:not(.theirs),.send{background:var(--blue)}.compact .msg{padding:6px 12px}.compact .messages{gap:4px}.notime .msg small{display:none}
-.mbar{position:fixed;left:0;right:0;height:36px;background:#d93636;color:#fff;font-weight:650;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 12px;z-index:50;text-align:center;line-height:1.2;overflow:hidden}.mbar.top{top:0}.mbar.bot{bottom:0}
-body.maint{padding-top:58px;padding-bottom:58px}body.maint .app{height:min(820px,calc(100vh - 116px))}
-@media(max-width:680px){.mbar{font-size:12px}body.maint{padding:36px 0}body.maint .app{height:calc(100vh - 72px)}}
+@media(max-width:680px){.conv small{display:none}body{padding:0}.app{height:100vh;min-height:0;border-radius:0;border:0}.top{height:60px;padding:0 15px}.side{width:70px;padding:10px 6px}.profile{justify-content:center;padding:8px 0 16px}.profile>div:last-child,.nav label,.sidefoot{display:none}.nav{text-align:center;padding:12px 4px}.nav span{width:auto}.chathead{padding:14px}.chathead h1{font-size:19px}.messages{padding:15px}}
 </style></head>
-<body><div class="mbar top" id="mbarTop" hidden></div><div class="mbar bot" id="mbarBot" hidden></div>
-<div class="app">
+<body><div class="app">
 <div class="top"><span class="bear" id="logo">🐻</span> ChatieChat<span class="dot" id="dot"></span></div>
 
 <!-- Inloggen / registreren -->
@@ -74,9 +67,9 @@ body.maint{padding-top:58px;padding-bottom:58px}body.maint .app{height:min(820px
   <button class="nav" id="newChatBtn"><span>✎</span><label>Nieuw gesprek</label></button>
   <button class="nav" id="friendsBtn"><span>♙+</span><label>Vrienden</label></button>
   <button class="nav" id="codeBtn"><span>▦</span><label>Vriendencode</label></button>
-  <div id="convList" style="padding:14px 5px 0;overflow:auto;min-height:0;flex:0 1 auto"></div>
   <button class="nav" id="blocksBtn"><span>⊘</span><label>Blokkeerlijst</label></button>
   <button class="nav" id="reportBtn"><span>⚑</span><label>Probleem melden</label></button>
+  <div id="convList" style="overflow:auto;min-height:0"></div>
   <div class="sidefoot">ChatieChat</div>
 </aside>
 <main class="main">
@@ -127,7 +120,6 @@ function nlError(e){
 }
 
 const redirectUrl=()=>location.protocol.startsWith('http')?location.origin+location.pathname:undefined;
-const confirmUrl=()=>location.protocol.startsWith('http')?location.origin+location.pathname.replace(/[^/]*$/,'')+'bevestigd.html':undefined;
 function setMode(m){
   mode=m;const reg=m==='register',fg=m==='forgot',rs=m==='reset';
   $('authTitle').textContent=reg?'Account maken':fg?'Wachtwoord vergeten':rs?'Nieuw wachtwoord':'Inloggen';
@@ -158,7 +150,7 @@ async function showState(session){
   stopRealtime();me=u;activeId=u?u.id:null;
   $('authView').hidden=!!u;$('appView').hidden=!u;
   if(!u){profile=null;sel=null;convs=new Map();names={};friends=[];blocked=new Set();myCode='';setMode(mode);return}
-  await loadProfile();names[me.id]=profile?profile.username:'ik';applySettings();
+  await loadProfile();names[me.id]=profile?profile.username:'ik';
   startRealtime();await Promise.all([loadFriends(),loadBlocks()]);await loadConvs();showNone();
 }
 
@@ -178,24 +170,17 @@ async function loadConvs(){
   await fillNames([...convs.keys()]);renderConvs();
 }
 const friendIds=()=>new Set(friends.filter(f=>f.status==='accepted').map(f=>f.other));
-function convItem(id,last){
-  const b=document.createElement('button');b.className='nav conv'+(sel&&sel.id===id?' active':'');
-  b.title=names[id]||'';const sp=document.createElement('span');sp.textContent=(names[id]||'?')[0].toUpperCase();
-  b.append(sp,document.createTextNode(names[id]||'onbekend'));
-  if(last){const sm=document.createElement('small');sm.textContent=last;b.append(sm)}
-  b.onclick=()=>openChat(id);return b;
-}
 function renderConvs(){
   const host=$('convList');host.textContent='';
-  const fr=friendIds(),req=friends.filter(f=>f.status==='pending'&&f.incoming).length;
-  const head=el('div','convlabel');head.append(el('span',null,'VRIENDEN'+(req?' · '+req+(req>1?' VERZOEKEN':' VERZOEK'):'')));
-  const plus=el('button','plus','+');plus.type='button';plus.title='Vriend toevoegen';plus.onclick=()=>openM2('friends');head.append(plus);host.append(head);
-  const ts=i=>convs.get(i)?convs.get(i).ts:'',byTs=(a,b)=>ts(b).localeCompare(ts(a));
-  const fl=[...fr].filter(i=>!blocked.has(i)).sort(byTs);
-  if(!fl.length)host.append(el('div','muted','Nog geen vrienden. Klik op +'));
-  fl.forEach(i=>host.append(convItem(i,convs.get(i)&&convs.get(i).last)));
-  const others=[...convs.keys()].filter(i=>!fr.has(i)&&!blocked.has(i)).sort(byTs);
-  if(others.length){host.append(el('div','convlabel','GESPREKKEN'));others.forEach(i=>host.append(convItem(i,convs.get(i).last)))}
+  const ids=new Set([...convs.keys(),...friendIds()]);blocked.forEach(i=>ids.delete(i));if(!ids.size)return;
+  const l=document.createElement('div');l.className='convlabel';l.textContent='GESPREKKEN';host.append(l);
+  [...ids].map(i=>convs.get(i)||{id:i,last:'',ts:''}).sort((a,b)=>b.ts.localeCompare(a.ts)).forEach(c=>{
+    const b=document.createElement('button');b.className='nav conv'+(sel&&sel.id===c.id?' active':'');
+    b.title=names[c.id]||'';const sp=document.createElement('span');sp.textContent=(names[c.id]||'?')[0].toUpperCase();
+    b.append(sp,document.createTextNode(names[c.id]||'onbekend'));
+    const sm=document.createElement('small');sm.textContent=c.last;b.append(sm);
+    b.onclick=()=>openChat(c.id);host.append(b);
+  });
 }
 function showNone(){
   sel=null;$('chatTitle').textContent='Welkom bij ChatieChat';$('status').textContent='Kies een gesprek of start een nieuw gesprek.';
@@ -225,6 +210,7 @@ async function openChat(id){
 $('sendForm').onsubmit=async e=>{
   e.preventDefault();if(!sel)return;
   const text=$('msgInput').value.trim();if(!text)return;
+  if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
   $('sendBtn').disabled=true;
   const{data,error}=await db.from('messages').insert({sender_id:me.id,receiver_id:sel.id,content:text}).select('id,sender_id,receiver_id,content,created_at').single();
   $('sendBtn').disabled=false;
@@ -232,13 +218,12 @@ $('sendForm').onsubmit=async e=>{
   $('msgInput').value='';addMsg(data);convs.set(sel.id,{id:sel.id,last:data.content,ts:data.created_at});renderConvs();$('msgInput').focus();
 };
 async function onNew(m){
-  if(m.sender_id!==me.id&&settings.sound)beep();
   const o=m.sender_id===me.id?m.receiver_id:m.sender_id;
   await fillNames([o]);convs.set(o,{id:o,last:m.content,ts:m.created_at});renderConvs();
   if(sel&&sel.id===o){addMsg(m);return}
   if(m.sender_id!==me.id){
     flash('Nieuw bericht van '+(names[o]||'iemand'),'info');
-    if(settings.notifications&&document.hidden&&'Notification' in window&&Notification.permission==='granted')new Notification('ChatieChat',{body:'Nieuw bericht van '+(names[o]||'iemand')});
+    if(document.hidden&&'Notification' in window&&Notification.permission==='granted')new Notification('ChatieChat',{body:'Nieuw bericht van '+(names[o]||'iemand')});
   }
 }
 function setComposer(){
@@ -272,7 +257,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function btn(label,cls,fn){const b=el('button','btn sm '+cls,label);b.type='button';b.onclick=async()=>{b.disabled=true;await fn();b.disabled=false};return b}
 function row(name,btns){const r=el('div','row');r.append(el('b',null,name),...btns);return r}
 function openM2(mode){m2=mode;$('ov2').style.display='grid';renderM2()}
-function renderM2(){({friends:renderFriendsM,code:renderCodeM,blocks:renderBlocksM,report:renderReportM,newchat:renderNewChatM,settings:()=>renderSettingsM()})[m2]()}
+function renderM2(){({friends:renderFriendsM,code:renderCodeM,blocks:renderBlocksM,report:renderReportM,newchat:renderNewChatM})[m2]()}
 async function act(p,okMsg){const{error}=await p;if(error){flash(nlRpc(error),'err');return false}await refreshFriends();if(okMsg)flash(okMsg,'ok');return true}
 
 function renderFriendsM(){
@@ -454,10 +439,10 @@ async function renderReports(c){
 function renderAdmin(tab){
   tab=tab||'status';const bd=$('m3Body');bd.textContent='';
   const tabs=el('div','tabs'),c=el('div');
-  [['status','Status'],['reports','Meldingen'],['maint','Onderhoud'],['diag','Diagnose']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderAdmin(k);tabs.append(b)});
+  [['status','Status'],['reports','Meldingen'],['diag','Diagnose']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderAdmin(k);tabs.append(b)});
   bd.append(tabs,c);
   if(!me){c.append(el('p',null,'Log eerst in om het paneel te gebruiken.'));return}
-  ({status:renderStatus,reports:renderReports,maint:renderMaint,diag:renderDiag})[tab](tab==='diag'?c:c);
+  ({status:renderStatus,reports:renderReports,diag:renderDiag})[tab](tab==='diag'?c:c);
 }
 
 
@@ -481,119 +466,6 @@ function renderNewChatM(){
     if(blocked.has(data.id)){fail('Je hebt deze gebruiker geblokkeerd. Deblokkeer eerst via de blokkeerlijst.');return}
     names[data.id]=data.username;$('ov2').style.display='none';openChat(data.id);
   };
-}
-
-
-// ---------- Instellingen (voorkeuren per apparaat, bewaard in deze browser) ----------
-const SKEY='chatie_settings';let settings={},sTab='profile';
-try{settings=JSON.parse(localStorage.getItem(SKEY))||{}}catch{}
-const saveSettings=()=>{try{localStorage.setItem(SKEY,JSON.stringify(settings))}catch{}};
-const BG={blue:'linear-gradient(#fbfcff,#f6f9fe)',lavender:'#e9e3ff',mint:'#dcf5ea',sunset:'#ffe6d1',dark:'#263449'};
-const SWATCH={blue:'#dceaff',lavender:'#cfc0ff',mint:'#bcebd5',sunset:'#ffc99f',dark:'#263449'};
-function applySettings(){
-  const ok=/^#[0-9a-f]{6}$/i.test(settings.accent||'');
-  document.documentElement.style.setProperty('--blue',ok?settings.accent:'#2878d0');
-  document.body.style.fontSize=(settings.font||15)+'px';
-  document.body.classList.toggle('compact',!!settings.compact);document.body.classList.toggle('notime',settings.showTime===false);
-  $('messages').style.background=BG[settings.bg]||BG.blue;
-  $('username').textContent=settings.hideName?'••••':(profile?profile.username:me?me.email:'…');
-}
-function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.05;o.start();setTimeout(()=>{o.stop();c.close()},120)}catch{}}
-async function exportChats(){
-  const{data,error}=await db.from('messages').select('id,sender_id,receiver_id,content,created_at').or('sender_id.eq.'+me.id+',receiver_id.eq.'+me.id).order('created_at',{ascending:true}).limit(5000);
-  if(error){flash('Exporteren mislukt: '+error.message,'err');return}
-  await fillNames([...new Set(data.flatMap(m=>[m.sender_id,m.receiver_id]))]);
-  const out=data.map(m=>({tijd:m.created_at,van:names[m.sender_id]||m.sender_id,naar:names[m.receiver_id]||m.receiver_id,bericht:m.content}));
-  const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
-  const a=document.createElement('a');a.href=url;a.download='chatiechat-gesprekken.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-  flash(out.length+' berichten geëxporteerd.','ok');
-}
-function renderSettingsM(tab){
-  tab=tab||sTab;sTab=tab;$('m2Title').textContent='Instellingen';const bd=$('m2Body');bd.textContent='';
-  const tabs=el('div','stabs');
-  [['profile','👤 Profiel'],['display','🎨 Weergave'],['chat','💬 Chats'],['alerts','🔔 Meldingen'],['privacy','🔒 Privacy'],['storage','💾 Opslag']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderSettingsM(k);tabs.append(b)});
-  bd.append(tabs);
-  const chk=(label,key,def,fn)=>{const r=el('div','srow');r.append(el('span',null,label));const i=el('input');i.type='checkbox';i.checked=settings[key]===undefined?def:!!settings[key];
-    i.onchange=async()=>{settings[key]=i.checked;saveSettings();applySettings();if(fn)await fn(i)};r.append(i);bd.append(r)};
-  const note=t=>bd.append(el('p','snote',t));
-  if(tab==='profile'){
-    bd.append(el('p',null,me?me.email:''));
-    const f=el('form');f.noValidate=true;const lab=el('label','field','Gebruikersnaam');const inp=el('input');inp.type='text';inp.maxLength=20;inp.autocapitalize='off';inp.value=profile?profile.username:'';lab.append(inp);
-    const msg=el('div','msgbox');msg.hidden=true;const go=el('button','btn primary','Opslaan');go.type='submit';go.style.marginTop='12px';f.append(lab,el('span','hint','3–20 tekens: letters, cijfers, _ en .'),go,msg);bd.append(f);
-    f.onsubmit=async e=>{
-      e.preventDefault();msg.hidden=true;const u=inp.value.trim().toLowerCase();
-      const say=(t,c)=>{msg.textContent=t;msg.className='msgbox '+c;msg.hidden=false};
-      if(!USER_RE.test(u)){say('Gebruikersnaam: 3–20 tekens, enkel letters, cijfers, _ en .','err');return}
-      if(profile&&u===profile.username){say('Dit is al je gebruikersnaam.','ok');return}
-      go.disabled=true;
-      const{data,error}=await db.from('profiles').update({username:u}).eq('id',me.id).select('id,username');
-      go.disabled=false;
-      if(error){say(nlError(error),'err');return}
-      if(!data||!data.length){say('Niet opgeslagen: de database staat deze wijziging niet toe.','err');return}
-      profile=data[0];names[me.id]=profile.username;applySettings();say('Gebruikersnaam opgeslagen.','ok');
-    };
-    const lo=btn('Uitloggen','danger',async()=>{const{error}=await db.auth.signOut();if(error)flash(nlError(error),'err');else $('ov2').style.display='none'});lo.style.marginTop='14px';bd.append(lo);
-  }else if(tab==='display'){
-    bd.append(el('p','snote','Chatachtergrond'));
-    const sw=el('div','swatches');Object.keys(BG).forEach(k=>{const b=el('button','swatch'+((settings.bg||'blue')===k?' on':''));b.type='button';b.style.background=SWATCH[k];b.setAttribute('aria-label',k);b.onclick=()=>{settings.bg=k;saveSettings();applySettings();renderSettingsM('display')};sw.append(b)});bd.append(sw);
-    const r=el('div','srow');r.append(el('span',null,'Accentkleur'));const c=el('input');c.type='color';c.value=/^#[0-9a-f]{6}$/i.test(settings.accent||'')?settings.accent:'#2878d0';c.oninput=()=>{settings.accent=c.value;saveSettings();applySettings()};r.append(c);bd.append(r);
-    const r2=el('div','srow');r2.append(el('span',null,'Tekstgrootte'));const sel2=el('select');[['14','Klein'],['15','Normaal'],['17','Groot']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;if(String(settings.font||15)===v)o.selected=true;sel2.append(o)});sel2.onchange=()=>{settings.font=+sel2.value;saveSettings();applySettings()};r2.append(sel2);bd.append(r2);
-    chk('Compacte chatweergave','compact',false);
-  }else if(tab==='chat'){
-    chk('Tijd bij berichten tonen','showTime',true);chk('Enter verstuurt bericht','enterSend',true);
-    note('Foto’s, video’s en bestanden versturen komt in een volgende stap.');
-  }else if(tab==='alerts'){
-    chk('Geluid bij een nieuw bericht','sound',false,i=>{if(i.checked)beep()});
-    chk('Browsermeldingen (als het tabblad op de achtergrond staat)','notifications',false,async i=>{
-      if(!i.checked)return;
-      if(!('Notification' in window)){i.checked=false;settings.notifications=false;saveSettings();flash('Deze browser ondersteunt geen meldingen.','err');return}
-      const p=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
-      if(p!=='granted'){i.checked=false;settings.notifications=false;saveSettings();flash('Meldingen zijn geblokkeerd in je browser. Sta ze toe in de sitenstellingen.','err')}
-    });
-    note('Meldingen werken alleen zolang ChatieChat open staat in je browser.');
-  }else if(tab==='privacy'){
-    chk('Naam verbergen in de zijbalk','hideName',false);
-    note('Dit verbergt je naam alleen op je scherm. Anderen zien je gebruikersnaam nog steeds.');
-  }else{
-    note('Je berichten staan veilig in je account. Kleuren, tekstgrootte en geluid worden op dit apparaat bewaard.');
-    const b1=btn('Gesprekken exporteren','primary',exportChats);b1.style.margin='10px 8px 0 0';
-    const b2=btn('Voorkeuren herstellen','secondary',async()=>{settings={};saveSettings();applySettings();renderSettingsM('storage');flash('Voorkeuren hersteld.','ok')});b2.style.marginTop='10px';
-    bd.append(b1,b2);note('Berichten wissen kan nog niet.');
-  }
-}
-
-
-// ---------- Onderhoudsmodus: rode balk boven en onder voor iedereen ----------
-let maint={maintenance:false,message:''};
-function showMaint(m){
-  maint=m;const on=!!m.maintenance;document.body.classList.toggle('maint',on);
-  ['mbarTop','mbarBot'].forEach(id=>{const e=$(id);e.hidden=!on;e.textContent=on?'⚠ '+m.message:''});
-}
-async function loadMaint(){
-  const{data,error}=await db.from('site_status').select('maintenance,message').eq('id',1).maybeSingle();
-  if(!error&&data)showMaint(data);   // bestaat de tabel nog niet (06-onderhoud.sql), dan blijft de balk gewoon weg
-}
-function watchMaint(){
-  db.channel('site-status').on('postgres_changes',{event:'*',schema:'public',table:'site_status'},p=>{if(p.new&&'maintenance' in p.new)showMaint(p.new)}).subscribe();
-  setInterval(loadMaint,60000);      // reserve als realtime niet verbindt
-}
-function renderMaint(c){
-  const r=el('div','srow');r.append(el('span',null,'Update bezig (rode balk tonen)'));
-  const cb=el('input');cb.type='checkbox';cb.checked=!!maint.maintenance;r.append(cb);c.append(r);
-  const lab=el('label','field','Melding in de balk');const inp=el('input');inp.type='text';inp.maxLength=300;inp.value=maint.message||'';lab.append(inp);c.append(lab);
-  const msg=el('div','msgbox');msg.hidden=true;
-  const say=(t,k)=>{msg.textContent=t;msg.className='msgbox '+k;msg.hidden=false};
-  const save=async()=>{
-    const m=inp.value.trim();if(!m){say('Vul een melding in.','err');cb.checked=!!maint.maintenance;return}
-    cb.disabled=true;
-    const{error}=await db.rpc('admin_set_maintenance',{p_on:cb.checked,p_message:m});
-    cb.disabled=false;
-    if(error){cb.checked=!!maint.maintenance;say(error.code==='P0001'?error.message:'Opslaan mislukt: '+error.message+' (is 06-onderhoud.sql uitgevoerd?)','err');return}
-    showMaint({maintenance:cb.checked,message:m});say(cb.checked?'De rode balk staat nu aan voor iedereen en blijft staan tot je het uitvinkt.':'De rode balk is uitgezet.','ok');
-  };
-  cb.onchange=save;
-  const b=btn('Melding bijwerken','secondary',save);b.style.marginTop='12px';c.append(b,msg);
-  c.append(el('p','snote','De balk verschijnt bij alle gebruikers, ook bij wie niet is ingelogd, en blijft staan tot je het vinkje weghaalt.'));
 }
 
 $('authForm').onsubmit=async e=>{
@@ -627,7 +499,7 @@ $('authForm').onsubmit=async e=>{
   try{
     if(reg){
       // De gebruikersnaam gaat mee als metadata; de bestaande trigger moet die in 'profiles' zetten.
-      const{data,error}=await db.auth.signUp({email,password:pass,options:{data:{username},emailRedirectTo:confirmUrl()}});
+      const{data,error}=await db.auth.signUp({email,password:pass,options:{data:{username},emailRedirectTo:redirectUrl()}});
       if(error)throw error;
       if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){box('authMsg','Dit e-mailadres heeft al een account.','err');return}
       if(!data.session){box('authMsg','Account aangemaakt. Controleer je mailbox en bevestig je e-mailadres om in te loggen.','ok');setMode('login')}
@@ -644,7 +516,7 @@ function openProfile(){
   $('mEmail').textContent=me?me.email:'';$('pUser').value=profile?profile.username:'';box('profMsg');$('overlay').style.display='grid';
 }
 function closeModal(){$('overlay').style.display='none'}
-$('profileButton').onclick=()=>openM2('settings');$('closeModal').onclick=closeModal;
+$('profileButton').onclick=openProfile;$('closeModal').onclick=closeModal;
 $('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal()};
 $('logoutBtn').onclick=async()=>{const{error}=await db.auth.signOut();if(error)box('profMsg',nlError(error),'err');else closeModal()};
 $('profForm').onsubmit=async e=>{
@@ -665,12 +537,9 @@ $('profForm').onsubmit=async e=>{
 
 document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>flash(b.dataset.soon,'info'));
 
-applySettings();
-$('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&settings.enterSend===false)e.preventDefault()});
 (async function init(){
   if(!window.supabase){document.body.innerHTML='<p style="padding:30px">De Supabase-bibliotheek kon niet geladen worden. Controleer je internetverbinding en herlaad de pagina.</p>';return}
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  loadMaint();watchMaint();
   db.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')recovering=true;setTimeout(()=>showState(session),0)});
   const{data}=await db.auth.getSession();
   await showState(data.session);
