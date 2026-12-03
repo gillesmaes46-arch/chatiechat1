@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mailadres bevestigd · ChatieChat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 12% 8%,#dcecff 0,transparent 34%),radial-gradient(circle at 90% 92%,#e4eaff 0,transparent 32%),#f5f8fd;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#172334}
+.card{width:min(430px,100%);background:#fff;border:1px solid #e0e7f1;border-radius:25px;box-shadow:0 28px 90px #284a751f;padding:34px 28px;text-align:center}
+.bear{font-size:34px;width:64px;height:64px;display:grid;place-items:center;background:#edf5ff;border-radius:20px;margin:0 auto 14px}
+.icon{font-size:42px;margin:6px 0}h1{font-size:22px;letter-spacing:-.4px;margin:6px 0}p{color:#71819a;margin:6px 0 0}
+a.btn{display:inline-block;margin-top:22px;background:#2878d0;color:#fff;text-decoration:none;font-weight:650;border-radius:12px;padding:12px 22px}
+a.btn:hover{background:#226dc3}.err h1{color:#b43b3b}
+@media(prefers-color-scheme:dark){body{background:#0f1724;color:#e8eef8}.card{background:#172233;border-color:#26354b;box-shadow:none}.bear{background:#1d2e47}p{color:#9aabc4}}
+</style></head>
+<body>
+<div class="card" id="card">
+  <div class="bear">🐻</div>
+  <div class="icon" id="icon">✅</div>
+  <h1 id="title">E’mailadres bevestigd</h1>
+  <p id="text">Bedankt! Je account is nu actief. Je kunt inloggen bij ChatieChat.</p>
+  <a class="btn" href="index.html" id="go">Naar ChatieChat</a>
+</div>
+<script>
+// Supabase stuurt na de bevestiging door met #access_token=... (gelukt) of #error=... (mislukt).
+(function(){
+  var raw=(location.hash||'').replace(/^#/,'')+'&'+(location.search||'').replace(/^\?/,'');
+  var p={};raw.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))}catch(e){}}});
+  var code=p.error_code||'',failed=!!(p.error||code);
+  if(failed){
+    var expired=code==='otp_expired'||/expired|invalid/i.test(p.error_description||'');
+    document.getElementById('card').className='card err';
+    document.getElementById('icon').textContent='⚠️';
+    document.getElementById('title').textContent=expired?'Link verlopen of al gebruikt':'Bevestigen mislukt';
+    document.getElementById('text').textContent=expired
+      ?'Deze bevestigingslink werkt niet meer. Probeer in te loggen: is je e-mailadres al bevestigd, dan werkt dat gewoon. Zo niet, registreer dan opnieuw of vraag een nieuwe mail aan.'
+      :'Er ging iets mis bij het bevestigen van je e-mailadres. Probeer het later opnieuw.';
+    document.getElementById('go').textContent='Naar ChatieChat';
+  }
+  // Tokens uit de adresbalk en browsergeschiedenis halen
+  if(location.hash||location.search){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+})();
+</script>
+</body></html>
