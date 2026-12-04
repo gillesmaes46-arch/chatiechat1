@@ -1654,19 +1654,22 @@ const $=id=>document.getElementById(id),ICE={iceServers:[{urls:'stun:stun.l.goog
 let C=null,INC=null,ring=null;
 const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2);
 const desc=d=>({type:d.type,sdp:d.sdp});
+const bw=x=>x.replace(/(m=video[^\r\n]*\r\n(?:c=[^\r\n]*\r\n)?)/,'$1b=AS:2500\r\n');
+async function tune(){if(!C||!C.vs)return;try{const p=C.vs.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];
+  p.encodings[0].maxBitrate=C.shared?4000000:2500000;p.encodings[0].maxFramerate=C.shared?15:30;p.degradationPreference='maintain-resolution';await C.vs.setParameters(p)}catch(e){console.warn('tune',e.message)}}
 async function sig(kind,payload,to,id){const{error}=await db.from('call_signals').insert({call_id:id,receiver_id:to,kind,payload:payload||{}});if(error)console.warn('signaal',error.message);return !error}
 const stat=t=>$('callStat').textContent=t;
 function who(p){$('callName').textContent=dn(p);$('callAv').textContent=[...dn(p)][0].toUpperCase()}
 function ui(mode){$('callov').hidden=false;$('cbarIn').hidden=mode!=='in';$('cbarCall').hidden=mode==='in'}
 function hideUI(){$('callov').hidden=true;$('callov').classList.remove('vid');$('rv').classList.remove('on');$('lv').style.display='none';['cMic','cCam','cScr'].forEach(i=>$(i).classList.remove('off'))}
 const stopRing=()=>{clearInterval(ring);ring=null};
-async function media(v){try{return await navigator.mediaDevices.getUserMedia({audio:true,video:v?{width:1280,height:720}:false})}catch(e){flash('Geen toegang tot microfoon'+(v?' of camera':'')+': '+e.message,'err');return null}}
+async function media(v){try{const m=await navigator.mediaDevices.getUserMedia({audio:true,video:v?{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}:false});m.getVideoTracks().forEach(t=>t.contentHint='motion');return m}catch(e){flash('Geen toegang tot microfoon'+(v?' of camera':'')+': '+e.message,'err');return null}}
 function lv(v,scr){const e=$('lv');e.style.display=v?'block':'none';e.classList.toggle('scr',!!scr)}
 function mkpc(){
   const pc=new RTCPeerConnection(ICE),rs=new MediaStream();C.pc=pc;C.pend=[];$('rv').srcObject=rs;
   pc.ontrack=e=>{rs.addTrack(e.track);if(e.track.kind==='video'){const f=()=>{const on=!e.track.muted;$('rv').classList.toggle('on',on);$('callov').classList.toggle('vid',on)};e.track.onmute=f;e.track.onunmute=f;f()}};
   pc.onicecandidate=e=>{if(e.candidate)sig('ice',e.candidate.toJSON(),C.peer,C.id)};
-  pc.onconnectionstatechange=()=>{if(!C||C.pc!==pc)return;if(pc.connectionState==='connected'&&!C.on){C.on=true;clearTimeout(C.timer);const t0=Date.now();C.iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);stat('Verbonden · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))},500)}else if(pc.connectionState==='failed')end('Verbinding mislukt. (Soms is een TURN-server nodig.)')};
+  pc.onconnectionstatechange=()=>{if(!C||C.pc!==pc)return;if(pc.connectionState==='connected'&&!C.on){C.on=true;clearTimeout(C.timer);tune();const t0=Date.now();C.iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);stat('Verbonden · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))},500)}else if(pc.connectionState==='failed')end('Verbinding mislukt. (Soms is een TURN-server nodig.)')};
   return pc}
 function vs(){const t=C.pc.getTransceivers().find(t=>t.receiver.track&&t.receiver.track.kind==='video');C.vs=t&&t.sender}
 function end(msg,tell=true){if(!C)return;const c=C;C=null;clearTimeout(c.timer);clearInterval(c.iv);if(tell)sig('hangup',{},c.peer,c.id);
@@ -1679,7 +1682,7 @@ async function start(video){
   const ls=await media(video);if(!ls)return;
   C={id:uid(),peer,local:ls};who(peer);ui('call');stat('Bellen…');$('lv').srcObject=ls;lv(video);
   const pc=mkpc();ls.getTracks().forEach(t=>pc.addTrack(t,ls));if(!video)pc.addTransceiver('video',{direction:'sendrecv'});vs();
-  await pc.setLocalDescription(await pc.createOffer());
+  {const o=await pc.createOffer();await pc.setLocalDescription({type:o.type,sdp:bw(o.sdp)})}
   if(!await sig('offer',{sdp:desc(pc.localDescription),video},peer,C.id)){end('Bellen mislukt (is 12-bellen.sql uitgevoerd?).',false);return}
   C.timer=setTimeout(()=>{if(C&&!C.on)end('Geen antwoord.')},45000)}
 async function accept(video){
@@ -1689,7 +1692,7 @@ async function accept(video){
   const pc=mkpc();await pc.setRemoteDescription(I.offer);ls.getTracks().forEach(t=>pc.addTrack(t,ls));
   pc.getTransceivers().forEach(t=>{if(t.receiver.track.kind==='video')t.direction='sendrecv'});vs();
   for(const c of I.ice)await pc.addIceCandidate(c).catch(()=>{});
-  await pc.setLocalDescription(await pc.createAnswer());await sig('answer',{sdp:desc(pc.localDescription)},C.peer,C.id)}
+  {const o=await pc.createAnswer();await pc.setLocalDescription({type:o.type,sdp:bw(o.sdp)})}await sig('answer',{sdp:desc(pc.localDescription)},C.peer,C.id)}
 function decline(){const I=INC;if(!I)return;stopRing();clearTimeout(I.timer);INC=null;sig('decline',{},I.peer,I.id);hideUI()}
 window.__onSignal=async s=>{const p=s.payload||{};
   if(s.kind==='offer'){if(!friendIds().has(s.sender_id))return;if(C||INC){sig('decline',{reason:'busy'},s.sender_id,s.call_id);return}
@@ -1704,13 +1707,13 @@ window.__onSignal=async s=>{const p=s.payload||{};
 $('cAccA').onclick=()=>accept(false);$('cAccV').onclick=()=>accept(true);$('cDec').onclick=decline;$('cEnd').onclick=()=>end('');
 $('cMic').onclick=()=>{if(!C)return;const t=C.local.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$('cMic').classList.toggle('off',!t.enabled)}};
 $('cCam').onclick=async()=>{if(!C||C.shared)return;let t=C.local.getVideoTracks()[0];
-  if(!t){try{const cs=await navigator.mediaDevices.getUserMedia({video:true});t=cs.getVideoTracks()[0];C.local.addTrack(t);await C.vs.replaceTrack(t);lv(true);return}catch(e){flash('Camera niet beschikbaar: '+e.message,'err');return}}
+  if(!t){try{const cs=await navigator.mediaDevices.getUserMedia({video:true});t=cs.getVideoTracks()[0];C.local.addTrack(t);t.contentHint='motion';await C.vs.replaceTrack(t);tune();lv(true);return}catch(e){flash('Camera niet beschikbaar: '+e.message,'err');return}}
   t.enabled=!t.enabled;$('cCam').classList.toggle('off',!t.enabled);lv(t.enabled)};
 async function stopShare(){if(!C||!C.shared)return;const cam=C.local.getVideoTracks()[0]||null;C.shared=false;C.screen.getTracks().forEach(t=>t.stop());C.screen=null;
-  try{await C.vs.replaceTrack(cam)}catch(e){}$('lv').srcObject=C.local;lv(!!cam&&cam.enabled);$('cScr').classList.remove('off')}
+  try{await C.vs.replaceTrack(cam)}catch(e){}tune();$('lv').srcObject=C.local;lv(!!cam&&cam.enabled);$('cScr').classList.remove('off')}
 $('cScr').onclick=async()=>{if(!C)return;if(C.shared){stopShare();return}
   if(!navigator.mediaDevices.getDisplayMedia){flash('Scherm delen wordt op dit apparaat niet ondersteund.','err');return}
-  try{const ss=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false}),t=ss.getVideoTracks()[0];await C.vs.replaceTrack(t);C.screen=ss;C.shared=true;t.onended=stopShare;
+  try{const ss=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false}),t=ss.getVideoTracks()[0];await C.vs.replaceTrack(t);C.screen=ss;C.shared=true;t.contentHint='detail';tune();t.onended=stopShare;
     $('lv').srcObject=ss;lv(true,true);$('cScr').classList.add('off')}catch(e){if(e.name!=='NotAllowedError')flash('Scherm delen mislukt: '+e.message,'err')}};
 $('callA').onclick=()=>start(false);$('callV').onclick=()=>start(true);
 setInterval(()=>{$('callA').hidden=$('callV').hidden=$('blockBtn').hidden||!!C||!!INC},400);
