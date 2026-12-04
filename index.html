@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="ChatieChat">
 <meta property="og:title" content="ChatieChat – gratis chatten met vrienden en in groepen">
 <meta property="og:description" content="Praat privé met vrienden, maak groepschats en deel foto's en bestanden. Gratis en in het Nederlands.">
-<meta name="theme-color" content="#2878d0">
+<meta name="theme-color" content="#165b33">
 <style>
 :root{--blue:#2878d0;--blue2:#e8f1ff;--ink:#172334;--muted:#71819a;--line:#e4eaf3}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#dcecff 0,transparent 34%),radial-gradient(circle at 90% 92%,#e4eaff 0,transparent 32%),#f5f8fd;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);display:grid;place-items:center;padding:22px}
@@ -70,6 +70,52 @@ body.hasbar{padding-top:56px}body.hasbar .app{height:min(820px,calc(100vh - 100p
 #maint{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 15%,#dcecff 0,transparent 40%),radial-gradient(circle at 85% 90%,#e4eaff 0,transparent 35%),#f5f8fd;display:grid;place-items:center;padding:24px;text-align:center}
 #maint .box{max-width:460px}#maint .big{font-size:64px}#maint h1{font-size:26px;margin:8px 0}#maint p{color:var(--muted);margin:0 0 6px}#maint .btn{margin-top:14px}
 @media(max-width:680px){body.hasbar{padding-top:44px}body.hasbar .app{height:calc(100vh - 44px)}}
+/* ===== 🎄 KERSTTHEMA ===== */
+:root{--blue:#c0262d;--blue2:#fdecec;--ink:#1f2a22;--muted:#7d706a;--line:#efe0da;--xgreen:#165b33;--xred:#c0262d;--xgold:#f2c14e}
+body{background:radial-gradient(circle at 10% 8%,#fde3df 0,transparent 36%),radial-gradient(circle at 92% 92%,#d9efe0 0,transparent 34%),#fbf6f0}
+.app{border-color:#ecd9d0;box-shadow:0 28px 90px #6b1d1f26;position:relative}
+.top{background:linear-gradient(90deg,#134d2b,#1c7a45 55%,#134d2b);color:#fff;border-bottom:0;position:relative;padding-bottom:6px}
+.bear{background:#ffffff2b}
+.dot{background:var(--xgold);box-shadow:0 0 0 5px #f2c14e40}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+ background:
+  radial-gradient(circle at 10px 4px,#ff4d4d 0 3px,transparent 3.5px) 0 0/90px 8px repeat-x,
+  radial-gradient(circle at 32px 4px,#ffd75e 0 3px,transparent 3.5px) 0 0/90px 8px repeat-x,
+  radial-gradient(circle at 54px 4px,#5ee08a 0 3px,transparent 3.5px) 0 0/90px 8px repeat-x,
+  radial-gradient(circle at 76px 4px,#ffffff 0 3px,transparent 3.5px) 0 0/90px 8px repeat-x;
+ animation:xtwinkle 1.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes xtwinkle{from{opacity:.55}to{opacity:1}}
+.side{background:linear-gradient(180deg,#fffaf6,#fbf1ea);border-right-color:var(--line)}
+.profile:hover{background:#fdeeea}
+.avatar{background:linear-gradient(145deg,#e0474c,#a51d24);box-shadow:0 7px 16px #c0262d33}
+.nav{color:#6d5a55}.nav:hover,.nav.active{background:#fdeceb;color:#a8212a}.nav.active{box-shadow:inset 3px 0 var(--xred)}
+.fbar{background:#fffdfb}
+.fadd,.fsec button{background:#fdeceb;color:#a8212a}.fadd:hover{background:#f9d9d7}
+.fitem:hover,.fitem.active{background:#fdeeea}.fitem.active{box-shadow:inset 3px 0 var(--xred)}
+.fav{background:linear-gradient(145deg,#e0474c,#a51d24)}.fav.g{background:linear-gradient(145deg,#2f9a5c,#165b33)}
+.gn{color:#1c7a45}
+.chathead{background:linear-gradient(#fffdfb,#fff)}.chathead h1{color:#7a1a20}
+.messages{background:linear-gradient(#fffdf9,#faf3ec)}
+.empty .bubble{background:#fdeceb}
+.msg{background:linear-gradient(135deg,#cf2f36,#a51d24)}
+.msg.theirs{background:#fff;color:var(--ink);border-color:#ecdcd4}
+.composer input:focus,.field input:focus,.field textarea:focus{border-color:#e39a9d;box-shadow:0 0 0 4px #c0262d14}
+.send{background:linear-gradient(145deg,#d93a41,#a51d24)}
+.sw.on{background:#2e8b57}
+.primary{background:var(--xred)}
+.x:hover{background:#f3e3df}
+.code{background:#fdf6f2;border-color:#f0dcd5}
+.authwrap{background:linear-gradient(#fffdfb,#fbf1ea)}
+.authcard{border-color:#eddcd4;box-shadow:0 18px 50px #6b1d1f1c}
+.switch a{color:var(--xred)}
+.toast.info{background:#fdeceb;color:#a8212a}
+#maint{background:radial-gradient(circle at 20% 15%,#fde3df 0,transparent 40%),radial-gradient(circle at 85% 90%,#d9efe0 0,transparent 35%),#fbf6f0}
+.rep,.row,.srow,.chk{border-top-color:#f1e5df}
+.field input:focus{border-color:#e39a9d}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#snow i{position:absolute;top:-24px;color:#fff;font-style:normal;text-shadow:0 0 4px #8ba6c4,0 0 2px #8ba6c4;animation:xfall linear infinite;will-change:transform}
+@keyframes xfall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.top::after{animation:none}}
 </style></head>
 <body><noscript><h1>ChatieChat</h1><p>ChatieChat is een gratis Nederlandstalige chat-app. Chat privé met vrienden, maak groepen, deel foto's en bestanden en praat met de AI-assistent Chatie. Schakel JavaScript in om te chatten.</p></noscript><div class="app">
 <div class="top"><span class="bear" id="logo">🐻</span> ChatieChat<span class="dot" id="dot"></span></div>
@@ -891,4 +937,27 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>flash(b.datase
   const{data}=await db.auth.getSession();
   await showState(data.session);
 })();
-</script></body></html>
+</script><script>
+// 🎄 Kerstthema: sneeuw + kerstlogo's (enkel decoratie, geen invloed op de app)
+(function(){
+  try{
+    var l=document.getElementById('logo');if(l)l.textContent='🎅';
+    var al=document.querySelector('.authcard .logo');if(al)al.textContent='🎄';
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var s=document.createElement('div');s.id='snow';s.setAttribute('aria-hidden','true');
+    var n=innerWidth<680?18:38;
+    for(var i=0;i<n;i++){
+      var f=document.createElement('i');f.textContent=Math.random()<.7?'❄':'•';
+      f.style.left=(Math.random()*100)+'vw';
+      f.style.fontSize=(8+Math.random()*14)+'px';
+      f.style.opacity=(.5+Math.random()*.5).toFixed(2);
+      f.style.animationDuration=(8+Math.random()*10)+'s';
+      f.style.animationDelay=(-Math.random()*16)+'s';
+      f.style.setProperty('--dx',((Math.random()*80)-40)+'px');
+      s.appendChild(f);
+    }
+    document.body.appendChild(s);
+  }catch(e){}
+})();
+</script>
+</body></html>
