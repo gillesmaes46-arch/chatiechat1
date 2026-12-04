@@ -14,6 +14,11 @@
 :root{--blue:#2878d0;--blue2:#e8f1ff;--ink:#172334;--muted:#71819a;--line:#e4eaf3}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#dcecff 0,transparent 34%),radial-gradient(circle at 90% 92%,#e4eaff 0,transparent 32%),#f5f8fd;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);display:grid;place-items:center;padding:22px}
 button,input{font:inherit}[hidden]{display:none!important}
+/* Alle seizoensversiering blijft achter de volledige ChatieChat-kaart. */
+#snow,#seasonalDecor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.app{position:relative;z-index:1}
+#adminPage{z-index:1000}
+
 .app{width:min(1240px,100%);height:min(820px,calc(100vh - 44px));min-height:540px;background:#fff;border:1px solid #e0e7f1;border-radius:25px;box-shadow:0 28px 90px #284a751f;overflow:hidden;display:flex;flex-direction:column}
 .top{height:68px;display:flex;align-items:center;padding:0 25px;border-bottom:1px solid var(--line);font-size:21px;font-weight:750;gap:12px;letter-spacing:-.3px}
 .bear{font-size:29px;width:42px;height:42px;display:grid;place-items:center;background:#edf5ff;border-radius:14px}
@@ -65,12 +70,79 @@ button,input{font:inherit}[hidden]{display:none!important}
 .attach{border:0;background:#f0f3f8;border-radius:14px;width:45px;height:45px;font-size:19px;cursor:pointer}.attach:disabled,#msgInput:disabled+.attach{opacity:.5;pointer-events:none}
 .msgtools{display:flex;gap:6px;justify-content:flex-end;margin-top:5px}.msgact{border:0;border-radius:8px;padding:4px 7px;background:#ffffff24;color:inherit;font-size:11px;cursor:pointer}.theirs .msgact{background:#eef3fb;color:#40516b}.msgact.delete{background:#ffffff30}.theirs .msgact.delete{background:#fff0f0;color:#b43b3b}
 .fil img{display:block;max-width:240px;max-height:240px;border-radius:12px;margin:2px 0 6px;cursor:zoom-in;background:#e9eef7}.fbtn{border:0;border-radius:10px;padding:6px 10px;background:#ffffff26;color:inherit;font:inherit;font-size:13px;text-align:left;max-width:100%;overflow-wrap:anywhere;cursor:pointer}.theirs .fbtn{background:#eef3fb}
+
+/* Drie inklapbare navigatiebalken */
+.cbar{display:none;width:205px;flex:0 0 205px;border-right:1px solid var(--line);background:#fbfcff;flex-direction:column;min-height:0;padding:0 10px 12px;transition:width .18s,flex-basis .18s}.app.has-group .cbar{display:flex}
+.cbarhead,.fbarhead{display:flex;align-items:center;gap:8px;padding:15px 8px 10px;font-weight:750;font-size:14px;min-height:54px}
+.cbarhead span,.fbarhead span{flex:1}
+.foldbtn{border:0;background:#eaf1fb;color:#40516b;border-radius:9px;width:29px;height:29px;cursor:pointer;font-size:16px;flex-shrink:0}
+.channelList{overflow:auto;min-height:0}
+.channelItem{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:0;background:transparent;padding:10px;border-radius:10px;margin:2px 0;cursor:pointer;color:var(--ink)}
+.channelItem:hover,.channelItem.active{background:#e8f1ff;color:#176bc4}
+.channelItem .hash{font-weight:800;font-size:17px;width:18px;text-align:center}
+.channelItem .channelName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.channelEmpty{font-size:12px;color:var(--muted);padding:10px}
+.app.fold-side .side{width:58px;flex:0 0 58px;padding:10px 6px}
+.app.fold-side .profile{justify-content:center;padding:8px 0 16px}
+.app.fold-side .profile>div:last-child,.app.fold-side .nav label,.app.fold-side .sidefoot{display:none}
+.app.fold-side .nav{text-align:center;padding:12px 4px}
+.app.fold-fbar .fbar{width:58px;flex:0 0 58px}
+.app.fold-fbar .fbarhead span,.app.fold-fbar .fbar .paneltitle,.app.fold-fbar .fbar .req{display:none}
+.app.fold-fbar .fbarhead{justify-content:center;padding:12px 4px}
+.app.fold-fbar .fbar .fscroll{display:block;padding:0 4px 10px;overflow-x:hidden}
+.app.fold-fbar .fbar .fitem{justify-content:center;gap:0;padding:8px 2px}
+.app.fold-fbar .fbar .fitem .t{display:none}
+.app.fold-fbar .fbar .fav{width:38px;height:38px;flex:0 0 38px}
+.app.fold-fbar .fbar .fsec{justify-content:center;padding:8px 0 4px}
+.app.fold-fbar .fbar .fsec span,.app.fold-fbar .fbar .fempty{display:none}
+.app.fold-fbar .fbar .fsec button{width:25px;height:25px}
+.app.fold-cbar .cbar{width:58px;flex:0 0 58px;padding:0 5px 10px}
+.app.fold-cbar .cbarhead span{display:none}
+.app.fold-cbar .cbarhead{justify-content:center;padding:12px 3px}
+.app.fold-cbar .channelList{display:block;padding:0 2px;overflow-x:hidden}
+.app.fold-cbar .channelItem{justify-content:center;padding:9px 2px;gap:0}
+.app.fold-cbar .channelItem .channelName,.app.fold-cbar .channelEmpty{display:none}
+.app.fold-cbar .channelItem .hash{display:block;width:auto;font-size:19px}
+@media(max-width:680px){.cbar{width:170px;flex:0 0 170px}.app.fold-side .side{width:48px;flex-basis:48px}.app.fold-fbar .fbar{width:48px;flex-basis:48px}.app.fold-cbar .cbar{width:48px;flex-basis:48px}.fbarhead,.cbarhead{padding:10px 3px}.foldbtn{width:27px;height:27px}}
 @media(max-width:680px){.fbar .paneltitle,.convlabel{display:none}.fbar .nav.conv{font-size:0;justify-content:center}.fbar .nav.conv span{font-size:15px}.fsec{justify-content:center}.fsec span{display:none}.fbar{width:64px}.fhead b,.fitem .t,.req,.fempty{display:none}.fhead{justify-content:center;padding:14px 0 8px}.fitem{justify-content:center;padding:8px 0}.conv small{display:none}body{padding:0}.app{height:100vh;min-height:0;border-radius:0;border:0}.top{height:60px;padding:0 15px}.side{width:70px;padding:10px 6px}.profile{justify-content:center;padding:8px 0 16px}.profile>div:last-child,.nav label,.sidefoot{display:none}.nav{text-align:center;padding:12px 4px}.nav span{width:auto}.chathead{padding:14px}.chathead h1{font-size:19px}.messages{padding:15px}}
 #siteBar{position:fixed;top:0;left:0;right:0;z-index:60;background:#fff4d6;color:#7a5200;border-bottom:1px solid #f0d58a;padding:9px 16px;text-align:center;font-size:14px;font-weight:650}
 body.hasbar{padding-top:56px}body.hasbar .app{height:min(820px,calc(100vh - 100px))}.tabs{flex-wrap:wrap}
 #maint{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 15%,#dcecff 0,transparent 40%),radial-gradient(circle at 85% 90%,#e4eaff 0,transparent 35%),#f5f8fd;display:grid;place-items:center;padding:24px;text-align:center}
 #maint .box{max-width:460px}#maint .big{font-size:64px}#maint h1{font-size:26px;margin:8px 0}#maint p{color:var(--muted);margin:0 0 6px}#maint .btn{margin-top:14px}
 @media(max-width:680px){body.hasbar{padding-top:44px}body.hasbar .app{height:calc(100vh - 44px)}}
+
+/* Automatisch goed leesbare tekstkleuren voor donkere thema's. */
+body[data-theme="newyear"] .app,
+body[data-theme="space"] .app{color:#f0effa}
+body[data-theme="newyear"] .profile strong,body[data-theme="newyear"] .conv,body[data-theme="newyear"] .fhead,
+body[data-theme="newyear"] .chathead p,body[data-theme="newyear"] .field,body[data-theme="newyear"] .modal h2,
+body[data-theme="newyear"] .rep,body[data-theme="newyear"] .row,body[data-theme="newyear"] .tabs,
+body[data-theme="space"] .profile strong,body[data-theme="space"] .conv,body[data-theme="space"] .fhead,
+body[data-theme="space"] .chathead p,body[data-theme="space"] .field,body[data-theme="space"] .modal h2,
+body[data-theme="space"] .rep,body[data-theme="space"] .row,body[data-theme="space"] .tabs{color:#f0effa}
+body[data-theme="newyear"] .conv small,body[data-theme="newyear"] .rep small,body[data-theme="newyear"] .modal p,
+body[data-theme="newyear"] .sec,body[data-theme="newyear"] .sidefoot,
+body[data-theme="space"] .conv small,body[data-theme="space"] .rep small,body[data-theme="space"] .modal p,
+body[data-theme="space"] .sec,body[data-theme="space"] .sidefoot{color:#b4b1d0}
+body[data-theme="newyear"] .secondary,body[data-theme="space"] .secondary{background:#343452;color:#f0effa;border:1px solid #454665}
+body[data-theme="newyear"] .field input,body[data-theme="newyear"] .field textarea,
+body[data-theme="space"] .field input,body[data-theme="space"] .field textarea{color:#f0effa;background:#252644}
+
+
+/* Extra leesbaarheidslaag: alle tekst in de donkere thema's blijft licht. */
+body[data-theme="newyear"],body[data-theme="space"]{color-scheme:dark}
+body[data-theme="newyear"] .app,body[data-theme="space"] .app{color:#f0effa}
+body[data-theme="newyear"] .app :is(p,span,strong,b,label,h1,h2,h3,h4,small,em,a,.nav,.conv,.muted,.empty,.field,.rep,.row,.sec,.fempty,.fhead,.paneltitle,.fsec,.srow,.chk,.switch),
+body[data-theme="space"] .app :is(p,span,strong,b,label,h1,h2,h3,h4,small,em,a,.nav,.conv,.muted,.empty,.field,.rep,.row,.sec,.fempty,.fhead,.paneltitle,.fsec,.srow,.chk,.switch){color:#f0effa}
+body[data-theme="newyear"] .app :is(.muted,.conv small,.rep small,.sec,.sidefoot,.fsec),
+body[data-theme="space"] .app :is(.muted,.conv small,.rep small,.sec,.sidefoot,.fsec){color:#bcb9d6}
+body[data-theme="newyear"] .app :is(input,textarea,select),body[data-theme="space"] .app :is(input,textarea,select){background:#252644!important;color:#f0effa!important;border-color:#49486b!important}
+body[data-theme="newyear"] .app input::placeholder,body[data-theme="newyear"] .app textarea::placeholder,
+body[data-theme="space"] .app input::placeholder,body[data-theme="space"] .app textarea::placeholder{color:#aaa8c5!important}
+body[data-theme="newyear"] .app .secondary,body[data-theme="space"] .app .secondary{background:#343452;color:#f0effa;border:1px solid #49486b}
+body[data-theme="newyear"] .app .msg.theirs,body[data-theme="space"] .app .msg.theirs{color:#f0effa}
+body[data-theme="newyear"] .app .msg:not(.theirs){color:#17172a}
+body[data-theme="space"] .app .msg:not(.theirs){color:#fff}
 </style>
 <style id="xmasCss">/* ===== 🎄 KERSTTHEMA ===== */
 :root{--blue:#c0262d;--blue2:#fdecec;--ink:#1f2a22;--muted:#7d706a;--line:#efe0da;--xgreen:#165b33;--xred:#c0262d;--xgold:#f2c14e}
@@ -181,17 +253,75 @@ body[data-theme="easter"] .messages{background:linear-gradient(#fffdfd,#f3f8ef)}
 body[data-theme="easter"] .msg{background:linear-gradient(135deg,#83b97d,#4b8958)}
 body[data-theme="easter"] .send,body[data-theme="easter"] .primary{background:linear-gradient(145deg,#83b97d,#4b8958);color:#fff}
 body[data-theme="easter"] .sw.on{background:#6caa70}
+
+/* Extra thema's */
+body[data-theme="ocean"]{--blue:#087eaa;--blue2:#e1f5fb;--ink:#183746;--muted:#668693;--line:#d5eaf0;background:radial-gradient(circle at 12% 8%,#c9f1f5 0,transparent 38%),radial-gradient(circle at 90% 92%,#b8dafa 0,transparent 36%),#f3fbff}
+body[data-theme="forest"]{--blue:#397b50;--blue2:#e5f3e8;--ink:#203b2a;--muted:#718777;--line:#dce9df;background:radial-gradient(circle at 12% 8%,#d9efce 0,transparent 38%),radial-gradient(circle at 90% 92%,#c5dfc7 0,transparent 36%),#f5faf2}
+body[data-theme="lavender"]{--blue:#8866c5;--blue2:#f0e9fb;--ink:#342b48;--muted:#827794;--line:#e7def2;background:radial-gradient(circle at 12% 8%,#f0ddfb 0,transparent 38%),radial-gradient(circle at 90% 92%,#dcdafa 0,transparent 36%),#fbf8ff}
+body[data-theme="rose"]{--blue:#d45b88;--blue2:#fde8f0;--ink:#482c3a;--muted:#927482;--line:#f1dce5;background:radial-gradient(circle at 12% 8%,#ffe0ec 0,transparent 38%),radial-gradient(circle at 90% 92%,#f8d8e6 0,transparent 36%),#fff8fb}
+body[data-theme="autumn"]{--blue:#b96832;--blue2:#faeadb;--ink:#443124;--muted:#927c6a;--line:#eddfd1;background:radial-gradient(circle at 12% 8%,#f8d9b8 0,transparent 38%),radial-gradient(circle at 90% 92%,#ead1b3 0,transparent 36%),#fcf7ef}
+body[data-theme="space"]{--blue:#9c8bff;--blue2:#292747;--ink:#f0efff;--muted:#b4b1d0;--line:#3c3a60;background:radial-gradient(circle at 12% 8%,#37305f 0,transparent 38%),radial-gradient(circle at 90% 92%,#292d58 0,transparent 36%),#111329}
+body[data-theme="ocean"] .top{background:linear-gradient(90deg,#07516f,#0b91b5 55%,#07516f);color:#fff}
+body[data-theme="forest"] .top{background:linear-gradient(90deg,#214d32,#4e9560 55%,#214d32);color:#fff}
+body[data-theme="lavender"] .top{background:linear-gradient(90deg,#57417e,#9676c9 55%,#57417e);color:#fff}
+body[data-theme="rose"] .top{background:linear-gradient(90deg,#963d65,#dc75a0 55%,#963d65);color:#fff}
+body[data-theme="autumn"] .top{background:linear-gradient(90deg,#75401f,#c47a3c 55%,#75401f);color:#fff}
+body[data-theme="space"] .app{background:#191a36;border-color:#393958;box-shadow:0 28px 90px #07071399}
+body[data-theme="space"] .top{background:linear-gradient(90deg,#111329,#34305f 55%,#111329);color:#e8e4ff}
+body[data-theme="space"] .side,body[data-theme="space"] .fbar{background:#20213e;border-color:#393958}
+body[data-theme="space"] .nav{color:#c3c4d9}
+body[data-theme="space"] .nav:hover,body[data-theme="space"] .nav.active,body[data-theme="space"] .fitem:hover,body[data-theme="space"] .fitem.active{background:#343452;color:#e8e4ff}
+body[data-theme="space"] .chathead,body[data-theme="space"] .messages{background:#191a34}
+body[data-theme="space"] .chathead h1,body[data-theme="space"] .empty h2{color:#e8e4ff}
+body[data-theme="space"] .empty,body[data-theme="space"] .muted,body[data-theme="space"] .fempty{color:#b4b1d0}
+body[data-theme="space"] .composer,body[data-theme="space"] .modal,body[data-theme="space"] .authcard{background:#20213e;color:#f0effa;border-color:#454665}
+body[data-theme="space"] .composer input,body[data-theme="space"] .field input,body[data-theme="space"] .field textarea,body[data-theme="space"] .sel{background:#252644;color:#f0effa;border-color:#454665}
+body[data-theme="space"] .msg{background:linear-gradient(135deg,#8274df,#514a9c);color:#fff}
+body[data-theme="space"] .msg.theirs{background:#292a49;color:#f0effa;border-color:#454665}
+body[data-theme="space"] .send,body[data-theme="space"] .primary{background:linear-gradient(145deg,#9c8bff,#6557ba);color:#fff}
+body[data-theme="ocean"] .side,body[data-theme="ocean"] .fbar{background:linear-gradient(180deg,#f7fdff,#eaf7fb)}
+body[data-theme="forest"] .side,body[data-theme="forest"] .fbar{background:linear-gradient(180deg,#fbfff9,#edf6ed)}
+body[data-theme="lavender"] .side,body[data-theme="lavender"] .fbar{background:linear-gradient(180deg,#fffaff,#f3eefb)}
+body[data-theme="rose"] .side,body[data-theme="rose"] .fbar{background:linear-gradient(180deg,#fffafd,#fceef4)}
+body[data-theme="autumn"] .side,body[data-theme="autumn"] .fbar{background:linear-gradient(180deg,#fffaf4,#f7eee2)}
+body[data-theme="ocean"] .msg,body[data-theme="ocean"] .send,body[data-theme="ocean"] .primary{background:linear-gradient(135deg,#0b9bb9,#075c87);color:#fff}
+body[data-theme="forest"] .msg,body[data-theme="forest"] .send,body[data-theme="forest"] .primary{background:linear-gradient(135deg,#5b9c68,#28633d);color:#fff}
+body[data-theme="lavender"] .msg,body[data-theme="lavender"] .send,body[data-theme="lavender"] .primary{background:linear-gradient(135deg,#a58ad9,#7153a9);color:#fff}
+body[data-theme="rose"] .msg,body[data-theme="rose"] .send,body[data-theme="rose"] .primary{background:linear-gradient(135deg,#e987ad,#b84c7b);color:#fff}
+body[data-theme="autumn"] .msg,body[data-theme="autumn"] .send,body[data-theme="autumn"] .primary{background:linear-gradient(135deg,#d28a4b,#96501f);color:#fff}
+body[data-theme="ocean"] .nav.active,body[data-theme="ocean"] .fitem.active{background:#e1f5fb;color:#087eaa;box-shadow:inset 3px 0 #087eaa}
+body[data-theme="forest"] .nav.active,body[data-theme="forest"] .fitem.active{background:#e5f3e8;color:#397b50;box-shadow:inset 3px 0 #397b50}
+body[data-theme="lavender"] .nav.active,body[data-theme="lavender"] .fitem.active{background:#f0e9fb;color:#7153a9;box-shadow:inset 3px 0 #8866c5}
+body[data-theme="rose"] .nav.active,body[data-theme="rose"] .fitem.active{background:#fde8f0;color:#b84c7b;box-shadow:inset 3px 0 #d45b88}
+body[data-theme="autumn"] .nav.active,body[data-theme="autumn"] .fitem.active{background:#faeadb;color:#96501f;box-shadow:inset 3px 0 #b96832}
 #seasonalDecor{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #seasonalDecor i{position:absolute;top:-35px;font-style:normal;opacity:.72;animation:seasonFall linear infinite;filter:drop-shadow(0 1px 2px #0002)}
 @keyframes seasonFall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#seasonalDecor{display:none}}
+/* De kanalenbalk volgt automatisch het actieve thema. */
+body[data-theme="classic"] .cbar{background:linear-gradient(180deg,#f8faff,#f3f7fd);border-color:var(--line)}
+body[data-theme="halloween"] .cbar{background:linear-gradient(180deg,#fffaf4,#f6effb);border-color:var(--line)}
+body[data-theme="summer"] .cbar{background:linear-gradient(180deg,#f7fffc,#eaf8f6);border-color:var(--line)}
+body[data-theme="newyear"] .cbar{background:#20213e;border-color:#393958;color:#f0effa}
+body[data-theme="easter"] .cbar{background:linear-gradient(180deg,#fffafc,#f0f8ed);border-color:var(--line)}
+body[data-theme="ocean"] .cbar{background:linear-gradient(180deg,#f7fdff,#eaf7fb);border-color:var(--line)}
+body[data-theme="forest"] .cbar{background:linear-gradient(180deg,#fbfff9,#edf6ed);border-color:var(--line)}
+body[data-theme="lavender"] .cbar{background:linear-gradient(180deg,#fffaff,#f3eefb);border-color:var(--line)}
+body[data-theme="rose"] .cbar{background:linear-gradient(180deg,#fffafd,#fceef4);border-color:var(--line)}
+body[data-theme="autumn"] .cbar{background:linear-gradient(180deg,#fffaf4,#f7eee2);border-color:var(--line)}
+body[data-theme="space"] .cbar{background:#20213e;border-color:#393958;color:#f0effa}
+body[data-theme="newyear"] .foldbtn,body[data-theme="space"] .foldbtn{background:#343452;color:#f0effa}
+body[data-theme="newyear"] .channelItem,body[data-theme="space"] .channelItem{color:#d8d8ec}
+body[data-theme="newyear"] .channelItem:hover,body[data-theme="newyear"] .channelItem.active{background:#343452;color:#ffe5a0}
+body[data-theme="space"] .channelItem:hover,body[data-theme="space"] .channelItem.active{background:#343452;color:#e8e4ff}
+body[data-theme="newyear"] .channelEmpty,body[data-theme="space"] .channelEmpty{color:#b4b1d0}
 </style>
 <style id="darkModeCss">
 body.cc-dark{background:radial-gradient(circle at 12% 8%,#20283a 0,transparent 36%),radial-gradient(circle at 90% 92%,#24243a 0,transparent 32%),#111522;color:#e8edf7}
 body.cc-dark .app{background:#191f2d;border-color:#30394b;box-shadow:0 28px 90px #0008}
-body.cc-dark .side,body.cc-dark .fbar{background:#1d2534;border-color:#30394b}
+body.cc-dark .side,body.cc-dark .fbar,body.cc-dark .cbar{background:#1d2534;border-color:#30394b}
 body.cc-dark .profile{border-color:#30394b}body.cc-dark .profile:hover,body.cc-dark .fitem:hover,body.cc-dark .fitem.active,body.cc-dark .nav:hover,body.cc-dark .nav.active{background:#2a3548;color:#eaf1ff}
-body.cc-dark .nav{color:#bdc8da}body.cc-dark .chathead,body.cc-dark .composer{background:#191f2d;border-color:#30394b}
+body.cc-dark .nav{color:#bdc8da}body.cc-dark .cbar{color:#e8edf7}body.cc-dark .channelItem{color:#dce6f5}body.cc-dark .channelItem:hover,body.cc-dark .channelItem.active{background:#2a3548;color:#fff}body.cc-dark .channelEmpty{color:#a6b2c6}body.cc-dark .foldbtn{background:#303b50;color:#e4ebf7}body.cc-dark .chathead,body.cc-dark .composer{background:#191f2d;border-color:#30394b}
 body.cc-dark .messages{background:linear-gradient(#171e2b,#141a26)}body.cc-dark .chathead h1,body.cc-dark .empty h2{color:#e8edf7}
 body.cc-dark .empty,body.cc-dark .muted,body.cc-dark .fempty,body.cc-dark .fitem small{color:#a6b2c6}
 body.cc-dark .empty .bubble{background:#293448}body.cc-dark .msg.theirs{background:#283346;color:#edf2fb;border-color:#3a465b}
@@ -244,7 +374,19 @@ body.cc-dark .secondary,body.cc-dark .x,body.cc-dark .attach,body.cc-dark .their
 .hole{aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(circle at 50% 62%,#2d1f19 0,#5a4036 62%,#8a6a58 100%);font-size:clamp(30px,10vw,48px);cursor:pointer;display:grid;place-items:center;overflow:hidden;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hole span{display:block;transform:translateY(120%);transition:transform .12s}.hole.up span{transform:translateY(0)}
 .hole.hit{box-shadow:0 0 0 4px #5ee08a}.hole.bad{box-shadow:0 0 0 4px #ff6b6b}
-</style></head>
+</style>
+<style>
+#adminPage{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--bg,#f5f7fb);color:var(--ink,#172033);min-height:100vh}
+.adminTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px clamp(14px,4vw,36px);background:var(--card,#fff);border-bottom:1px solid var(--line,#e5e7eb)}
+.adminShell{width:min(1100px,100%);margin:0 auto;padding:clamp(14px,3vw,30px)}
+.adminPageCard{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 30px #1720330a;min-height:260px}
+.adminLock{max-width:420px;margin:8vh auto;text-align:center}
+.adminLock .field{text-align:left}
+#adminContent>.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+#adminContent .row{gap:12px}
+@media(max-width:600px){.adminTop{align-items:flex-start;flex-direction:column}.adminShell{padding:10px}.adminPageCard{padding:14px}}
+</style>
+</head>
 <body><noscript><h1>ChatieChat</h1><p>ChatieChat is een gratis Nederlandstalige chat-app. Chat privé met vrienden, maak groepen, deel foto's en bestanden en praat met de AI-assistent Chatie. Schakel JavaScript in om te chatten.</p></noscript><div class="app">
 <div class="top"><span class="bear" id="logo">🐻</span> ChatieChat<span class="dot" id="dot"></span></div>
 
@@ -264,6 +406,7 @@ body.cc-dark .secondary,body.cc-dark .x,body.cc-dark .attach,body.cc-dark .their
 <!-- Hoofdscherm (na inloggen) -->
 <div class="body" id="appView" hidden>
 <aside class="side">
+  <button type="button" class="foldbtn" id="foldSide" title="Navigatie inklappen/uitklappen" aria-label="Navigatie inklappen/uitklappen" style="align-self:flex-end;margin:0 2px 8px">‹</button>
   <div class="profile" id="profileButton" title="Profiel en instellingen"><div class="avatar" id="myAvatar">🐻</div><div><strong id="username">…</strong><div class="muted">Mijn profiel · ⚙</div></div></div>
   <button class="nav active" id="chatsBtn" title="Nieuw gesprek starten"><span>▤</span><label>Chats</label></button>
   <button class="nav" id="friendsBtn"><span>♙+</span><label>Vrienden</label></button>
@@ -273,7 +416,8 @@ body.cc-dark .secondary,body.cc-dark .x,body.cc-dark .attach,body.cc-dark .their
   <button class="nav" id="gamesBtn" title="Spelletjes"><span>🎮</span><label>Spelletjes</label></button>
   <div class="sidefoot">ChatieChat</div>
 </aside>
-<aside class="fbar"><div class="paneltitle">Gesprekken</div><div class="req" id="reqBanner" hidden></div><div class="fscroll"><div id="friendList"></div><div id="convList"></div></div></aside>
+<aside class="fbar"><div class="fbarhead"><span>Gesprekken</span><button type="button" class="foldbtn" id="foldChats" title="Gesprekken inklappen/uitklappen" aria-label="Gesprekken inklappen/uitklappen">‹</button></div><div class="req" id="reqBanner" hidden></div><div class="fscroll"><div id="friendList"></div><div id="convList"></div></div></aside>
+<aside class="cbar" id="channelBar"><div class="cbarhead"><span>Kanalen</span><button type="button" class="foldbtn" id="foldChannels" title="Kanalen inklappen/uitklappen" aria-label="Kanalen inklappen/uitklappen">‹</button></div><div class="channelList" id="channelList"><div class="channelEmpty">Open een groepschat om de kanalen te zien.</div></div></aside>
 <main class="main">
   <header class="chathead" style="display:flex;align-items:center;gap:12px"><div><h1 id="chatTitle">Welkom bij ChatieChat</h1><p id="status">Kies een gesprek of voeg een vriend toe.</p></div><button class="btn secondary" id="groupBtn" hidden style="margin-left:auto">Groepsinfo</button><button class="btn secondary" id="blockBtn" hidden style="margin-left:auto">⚙ Instellingen</button></header>
   <div class="toast" id="toast"></div>
@@ -282,11 +426,16 @@ body.cc-dark .secondary,body.cc-dark .x,body.cc-dark .attach,body.cc-dark .their
 </main></div>
 </div>
 
+<!-- Afgeschermde adminpagina binnen ChatieChat -->
+<div id="adminPage" hidden>
+  <header class="adminTop"><button type="button" class="btn secondary" id="adminBack">← Terug naar ChatieChat</button><strong>🐻 ChatieChat / Beheer</strong></header>
+  <main class="adminShell"><div class="adminPageCard"><div id="adminLock"></div><div id="adminContent" hidden></div></div></main>
+</div>
+
 <div class="overlay" id="overlay"><div class="modal" style="width:min(620px,100%)"><button type="button" class="x" id="closeModal" aria-label="Sluiten">✕</button><h2>Instellingen</h2><p id="mEmail"></p><div class="tabs" id="sTabs"></div><div id="sBody"></div></div></div>
 
 <div class="overlay" id="ov2"><div class="modal"><button type="button" class="x" id="close2" aria-label="Sluiten">✕</button><h2 id="m2Title"></h2><div id="m2Body"></div></div></div>
 
-<div class="overlay" id="ov3"><div class="modal"><button type="button" class="x" id="close3" aria-label="Sluiten">✕</button><h2 id="m3Title"></h2><div id="m3Body"></div></div></div>
 
 <div class="overlay" id="ovg"><div class="modal gmodal"><button type="button" class="x" id="closeG" aria-label="Sluiten">✕</button><h2 id="gTitle">🎮 Spelletjes</h2><div id="gBody"></div></div></div>
 
@@ -354,12 +503,12 @@ async function showState(session){
 }
 
 // ---------- Chat ----------
-let groups=new Map(),botMsgs=[],avatars={},personId=null,PP={},replyTarget=null;
+let groups=new Map(),botMsgs=[],avatars={},personId=null,PP={},replyTarget=null,groupChannels=[],activeChannel=null;
 try{PP=JSON.parse(localStorage.getItem('cc_people')||'{}')}catch{}
 const savePP=()=>{try{localStorage.setItem('cc_people',JSON.stringify(PP))}catch{}};
 const dn=id=>(PP[id]&&PP[id].nick)||names[id]||'onbekend';
 function openPerson(id){personId=id;openM2('person')}
-const MCOLS='id,sender_id,receiver_id,content,created_at,file_path,file_name,file_type,file_size',GCOLS='id,sender_id,group_id,content,created_at,file_path,file_name,file_type,file_size';
+const MCOLS='id,sender_id,receiver_id,content,created_at,file_path,file_name,file_type,file_size',GCOLS='id,sender_id,group_id,channel_id,content,created_at,file_path,file_name,file_type,file_size';
 const hhmm=t=>new Date(t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});
 async function fillNames(ids){
   const miss=ids.filter(i=>!names[i]);if(!miss.length)return;
@@ -377,8 +526,18 @@ async function loadConvs(){
 const friendIds=()=>new Set(friends.filter(f=>f.status==='accepted').map(f=>f.other));
 const pendingOutIds=()=>new Set(friends.filter(f=>f.status==='pending'&&!f.incoming).map(f=>f.other));
 const PENDING_MAX=5; // aantal berichten dat je mag sturen voor je verzoek geaccepteerd is (ook afgedwongen in 07-voor-acceptatie.sql)
+function renderChannelBar(){
+  const host=$('channelList');if(!host)return;host.textContent='';
+  if(!sel||!sel.group){host.append(el('div','channelEmpty','Open een groepschat om de kanalen te zien.'));return}
+  if(!groupChannels.length){host.append(el('div','channelEmpty','Geen zichtbare kanalen.'));return}
+  groupChannels.forEach(ch=>{
+    const b=el('button','channelItem'+(activeChannel&&activeChannel.id===ch.id?' active':''));b.type='button';b.title=ch.name;
+    b.append(el('span','hash','#'),el('span','channelName',ch.name));
+    b.onclick=()=>{if(!sel||!sel.group)return;activeChannel=ch;loadGroupChannelMessages()};host.append(b);
+  });
+}
 function renderConvs(){
-  renderFriendBar();
+  renderFriendBar();renderChannelBar();
   const host=$('convList');host.textContent='';
   const fr=new Set([...friendIds(),...pendingOutIds()]);const ids=new Set([...convs.keys()].filter(i=>!fr.has(i)));blocked.forEach(i=>ids.delete(i));if(!ids.size)return;
   const l=document.createElement('div');l.className='convlabel';l.textContent='GESPREKKEN';host.append(l);
@@ -420,23 +579,33 @@ async function loadGroups(){
   await fillNames([...new Set([...groups.values()].flatMap(g=>g.members))]);
 }
 async function refreshGroups(){await loadGroups();renderConvs();if(sel&&sel.group&&!groups.has(sel.id))showNone();if($('ov2').style.display==='grid'&&(m2==='group'||m2==='newgroup'))renderM2()}
-async function openGroup(id){
-  const g=groups.get(id);if(!g)return;sel={id,group:true,username:g.name};shown=new Set();
-  $('chatTitle').textContent='👥 '+g.name;$('status').textContent=g.members.map(i=>names[i]||'?').join(', ');
-  $('msgInput').disabled=false;$('sendBtn').disabled=false;$('msgInput').placeholder='Bericht aan de groep...';$('blockBtn').hidden=true;$('groupBtn').hidden=false;
+async function openGroup(id,channelId=null){
+  const g=groups.get(id);if(!g)return;document.querySelector('.app')?.classList.add('has-group');sel={id,group:true,username:g.name};shown=new Set();
+  const{data:chs,error:ce}=await db.from('group_channels').select('id,name,group_id').eq('group_id',id).order('created_at',{ascending:true});
+  if(ce){flash('Kanalen laden mislukt: '+ce.message+' (voer kanalen.sql uit).','err');return}
+  groupChannels=chs||[];
+  if(!groupChannels.length){flash('Deze groep heeft nog geen kanaal. Maak er één via Groepsinfo.','err');return}
+  activeChannel=groupChannels.find(x=>x.id===channelId)||groupChannels[0];
+  await loadGroupChannelMessages();
+}
+async function loadGroupChannelMessages(){
+  if(!sel||!sel.group||!activeChannel)return;
+  const g=groups.get(sel.id),id=sel.id,cid=activeChannel.id;shown=new Set();
+  $('chatTitle').textContent='👥 '+g.name+' · '+activeChannel.name;$('status').textContent='Kanaal · '+g.members.map(i=>names[i]||'?').join(', ');
+  $('msgInput').disabled=false;$('sendBtn').disabled=false;$('msgInput').placeholder='Bericht in '+activeChannel.name+'...';$('blockBtn').hidden=true;$('groupBtn').hidden=false;
   const bx=$('messages');bx.textContent='';renderConvs();
-  const{data,error}=await db.from('group_messages').select(GCOLS).eq('group_id',id).order('created_at',{ascending:true}).limit(200);
-  if(!sel||sel.id!==id)return;
+  const{data,error}=await db.from('group_messages').select(GCOLS).eq('group_id',id).eq('channel_id',cid).order('created_at',{ascending:true}).limit(200);
+  if(!sel||sel.id!==id||!activeChannel||activeChannel.id!==cid)return;
   if(error){flash('Berichten laden mislukt: '+error.message,'err');return}
   await fillNames([...new Set(data.map(m=>m.sender_id))]);
-  if(!sel||sel.id!==id)return;
+  if(!sel||sel.id!==id||!activeChannel||activeChannel.id!==cid)return;
   if(!data.length){const d=document.createElement('div');d.className='empty';d.innerHTML='<div class="bubble">👥</div><h2>Nog geen berichten</h2>';bx.append(d)}
   data.forEach(addMsg);$('msgInput').focus();
 }
 async function onNewGroup(m){
   const g=groups.get(m.group_id);if(!g){await refreshGroups();return}
   await fillNames([m.sender_id]);g.last=m.content;g.ts=m.created_at;renderConvs();
-  if(sel&&sel.group&&sel.id===m.group_id){addMsg(m);return}
+  if(sel&&sel.group&&sel.id===m.group_id&&activeChannel&&m.channel_id===activeChannel.id){addMsg(m);return}
   if(m.sender_id!==me.id&&!(PP[m.sender_id]&&PP[m.sender_id].mute))notify('Nieuw bericht in '+g.name);
 }
 function renderPersonM(){
@@ -473,20 +642,41 @@ function renderNewGroupM(){
     if(!n){msg.textContent='Geef de groep een naam.';msg.className='msgbox err';msg.hidden=false;return}
     go.disabled=true;const{data,error}=await db.rpc('create_group',{p_name:n,p_members:cbs.filter(c=>c.checked).map(c=>c.value)});go.disabled=false;
     if(error){msg.textContent=nlRpc(error);msg.className='msgbox err';msg.hidden=false;return}
-    await loadGroups();$('ov2').style.display='none';openGroup(data)};
+    const{error:chErr}=await db.rpc('create_group_channel',{p_group_id:data,p_name:'Algemeen'});if(chErr){msg.textContent='Groep gemaakt, maar kanaal aanmaken mislukte: '+nlRpc(chErr);msg.className='msgbox err';msg.hidden=false;return}await loadGroups();$('ov2').style.display='none';openGroup(data)};
 }
 function renderGroupM(){
   const g=sel&&sel.group&&groups.get(sel.id);if(!g){$('ov2').style.display='none';return}
-  $('m2Title').textContent=g.name;const bd=$('m2Body');bd.textContent='';
+  $('m2Title').textContent='Groep beheren · '+g.name;const bd=$('m2Body');bd.textContent='';
+  bd.append(el('div','sec','KANALEN'));
+  groupChannels.forEach(ch=>bd.append(row((ch.id===activeChannel?.id?'● ':'')+ch.name,[btn('Openen','secondary',()=>{activeChannel=ch;$('ov2').style.display='none';loadGroupChannelMessages()}),...(g.owner_id===me.id?[btn('Rechten','secondary',()=>renderChannelAccess(ch))]:[])])));
+  if(g.owner_id===me.id){
+    const f=el('form');f.style.display='flex';f.style.gap='8px';f.style.margin='10px 0 16px';const inp=el('input');inp.placeholder='Naam nieuw kanaal';inp.maxLength=30;inp.required=true;inp.style.flex='1';const add=el('button','btn primary','Aanmaken');add.type='submit';f.append(inp,add);f.onsubmit=async e=>{e.preventDefault();const n=inp.value.trim();if(!n)return;add.disabled=true;const{data,error}=await db.rpc('create_group_channel',{p_group_id:g.id,p_name:n});add.disabled=false;if(error){flash(nlRpc(error),'err');return}const{data:chs}=await db.from('group_channels').select('id,name,group_id').eq('group_id',g.id).order('created_at',{ascending:true});groupChannels=chs||[];activeChannel=groupChannels.find(x=>x.id===data)||groupChannels[groupChannels.length-1];renderGroupM();loadGroupChannelMessages()};bd.append(f);
+  }
   bd.append(el('div','sec','LEDEN ('+g.members.length+')'));
   g.members.forEach(i=>bd.append(row((names[i]||'onbekend')+(i===g.owner_id?' · beheerder':'')+(i===me.id?' (jij)':''),[])));
   if(g.owner_id===me.id){const add=[...friendIds()].filter(i=>!g.members.includes(i)&&!blocked.has(i));
     bd.append(el('div','sec','VRIEND TOEVOEGEN'));if(!add.length)bd.append(el('p',null,'Al je vrienden zitten in deze groep.'));
-    add.forEach(i=>bd.append(row(names[i]||'onbekend',[btn('Toevoegen','primary',async()=>{const{error}=await db.rpc('add_group_member',{p_group:g.id,p_user:i});if(error){flash(nlRpc(error),'err');return}await refreshGroups();if(sel&&sel.group)openGroup(g.id)})])))}
+    add.forEach(i=>bd.append(row(names[i]||'onbekend',[btn('Toevoegen','primary',async()=>{const{error}=await db.rpc('add_group_member',{p_group:g.id,p_user:i});if(error){flash(nlRpc(error),'err');return}await refreshGroups();if(sel&&sel.group)openGroup(g.id,activeChannel?.id)})])))}
   const lv=btn('Groep verlaten','danger',async()=>{if(!confirm('Groep "'+g.name+'" verlaten?'))return;const{error}=await db.rpc('leave_group',{p_group:g.id});if(error){flash(nlRpc(error),'err');return}$('ov2').style.display='none';showNone();await refreshGroups()});
   lv.style.width='100%';lv.style.marginTop='16px';bd.append(lv);
 }
+async function renderChannelAccess(ch){
+  const g=sel&&sel.group&&groups.get(sel.id);if(!g||g.owner_id!==me.id)return;
+  $('m2Title').textContent='Rechten · '+ch.name;const bd=$('m2Body');bd.textContent='';
+  bd.append(el('p','muted','Bepaal per lid of die dit kanaal mag bekijken en/of berichten mag sturen. De groepsbeheerder behoudt altijd toegang.'));
+  const{data:perms,error}=await db.from('group_channel_permissions').select('user_id,can_view,can_write').eq('channel_id',ch.id);
+  if(error){flash('Rechten laden mislukt: '+error.message,'err');return}
+  for(const uid of g.members){if(uid===g.owner_id)continue;const perm=(perms||[]).find(x=>x.user_id===uid)||{can_view:true,can_write:true};
+    const line=el('div','row');line.style.alignItems='center';line.style.justifyContent='space-between';line.style.padding='9px 0';const name=el('strong',null,names[uid]||'onbekend');const controls=el('div');controls.style.display='flex';controls.style.gap='10px';
+    const view=el('label','chk'),vc=el('input');vc.type='checkbox';vc.checked=perm.can_view;view.append(vc,el('span',null,'Bekijken'));
+    const write=el('label','chk'),wc=el('input');wc.type='checkbox';wc.checked=perm.can_write&&perm.can_view;wc.disabled=!vc.checked;write.append(wc,el('span',null,'Typen'));
+    vc.onchange=()=>{wc.disabled=!vc.checked;if(!vc.checked)wc.checked=false};controls.append(view,write);line.append(name,controls);bd.append(line);
+    const save=btn('Opslaan','secondary',async()=>{save.disabled=true;const{error}=await db.rpc('set_group_channel_access',{p_channel_id:ch.id,p_user_id:uid,p_can_view:vc.checked,p_can_write:vc.checked&&wc.checked});save.disabled=false;if(error){flash(nlRpc(error),'err');return}flash('Rechten opgeslagen.','ok')});save.style.marginBottom='8px';bd.append(save);
+  }
+  const back=btn('← Terug naar kanalen','secondary',()=>renderGroupM());back.style.marginTop='12px';bd.append(back);
+}
 function showNone(){
+  document.querySelector('.app')?.classList.remove('has-group');groupChannels=[];activeChannel=null;
   sel=null;$('chatTitle').textContent='Welkom bij ChatieChat';$('status').textContent='Kies een gesprek of start een nieuw gesprek.';
   const bx=$('messages');bx.textContent='';
   const d=document.createElement('div');d.className='empty';d.innerHTML='<div class="bubble">💬</div><h2>Jouw chatruimte</h2><div>Klik op "Nieuw gesprek" en zoek iemand op gebruikersnaam, of kies een vriend.</div>';bx.append(d);
@@ -520,10 +710,12 @@ async function deleteMessage(m){
 }
 function removeMessage(m,group=false){
   if(!sel||!!sel.group!==group)return;
+  if(group&&activeChannel&&m.channel_id!==activeChannel.id)return;
   const node=$('messages').querySelector('[data-message-id="'+CSS.escape(m.id)+'"]');if(node)node.remove();shown.delete(m.id);
 }
 
 async function openChat(id){
+  document.querySelector('.app')?.classList.remove('has-group');groupChannels=[];activeChannel=null;
   await fillNames([id]);sel={id,username:dn(id)};shown=new Set();
   $('chatTitle').textContent=sel.username;$('status').textContent='Privégesprek';
   setComposer();$('blockBtn').hidden=false;$('groupBtn').hidden=true;
@@ -538,6 +730,7 @@ async function openChat(id){
 }
 function botBubble(m){const bx=$('messages'),d=el('div','msg'+(m.role==='assistant'?' theirs':''),m.content);bx.append(d);bx.scrollTop=bx.scrollHeight;return d}
 function openBot(){
+  document.querySelector('.app')?.classList.remove('has-group');groupChannels=[];activeChannel=null;
   sel={id:'bot',bot:true,username:'Chatie'};$('chatTitle').textContent='🤖 Chatie';$('status').textContent='AI-assistent · dit gesprek wordt niet opgeslagen';
   $('msgInput').disabled=false;$('sendBtn').disabled=false;$('msgInput').placeholder='Vraag iets aan Chatie...';$('blockBtn').hidden=true;$('groupBtn').hidden=true;
   $('messages').textContent='';renderConvs();
@@ -556,7 +749,8 @@ async function askBot(text){
   if(sel&&sel.bot){$('sendBtn').disabled=false;$('msgInput').focus();const bx=$('messages');bx.scrollTop=bx.scrollHeight}
 }
 async function postMsg(t,content,file){
-  const isG=!!t.group,row=isG?{sender_id:me.id,group_id:t.id,content}:{sender_id:me.id,receiver_id:t.id,content};
+  const isG=!!t.group,row=isG?{sender_id:me.id,group_id:t.id,channel_id:activeChannel?.id,content}:{sender_id:me.id,receiver_id:t.id,content};
+  if(isG&&!row.channel_id){flash('Kies eerst een kanaal.','err');return false}
   if(file)Object.assign(row,file);
   const{data,error}=await db.from(isG?'group_messages':'messages').insert(row).select(isG?GCOLS:MCOLS).single();
   if(error){flash('Versturen mislukt: '+(error.code==='42501'?'dit bericht kan niet verstuurd worden (je bent geblokkeerd of je stuurt te veel berichten in korte tijd).':error.code==='PGRST204'?'de kolommen voor bestanden ontbreken (voer 06-bestanden.sql uit).':error.message),'err');return false}
@@ -706,7 +900,7 @@ $('chatTitle').onclick=()=>{if(!sel||sel.bot)return;if(sel.group)openM2('group')
 // LET OP: dit is een gemaksslot, GEEN beveiliging. Alles in de browsercode is zichtbaar voor wie de pagina bekijkt.
 // Het paneel doet daarom niets wat je account niet al mag (alleen diagnose); echte beheeracties horen in het Supabase-dashboard.
 const ADMIN_HASH='5b6b89be1b4f953d62a48d3883598ff0541e0e4e526360a08b2e4a56602d3b15';
-let taps=0,tapTimer,tries=0,lockUntil=0;
+let taps=0,tapTimer,tries=0,lockUntil=0,adminPageUnlocked=false;
 function sha256js(str){
   const K=[],H=[];for(let n=2,c=0;c<64;n++){let p=true;for(let i=2;i*i<=n;i++)if(n%i===0){p=false;break}if(p){K.push((Math.cbrt(n)*4294967296)|0);if(c<8)H.push((Math.sqrt(n)*4294967296)|0);c++}}
   const b=[...new TextEncoder().encode(str)],bl=b.length*8;b.push(0x80);while(b.length%64!==56)b.push(0);
@@ -726,23 +920,44 @@ const sha256=async t=>{
   return sha256js(t); // reserve voor browsers zonder crypto.subtle
 };
 $('dot').onclick=()=>{taps++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,4000);if(taps>=15){taps=0;adminLogin()}};
-$('close3').onclick=()=>$('ov3').style.display='none';
-function adminLogin(){
-  $('m3Title').textContent='Adminpaneel';const bd=$('m3Body');bd.textContent='';$('ov3').style.display='grid';
-  const f=el('form');f.noValidate=true;const lab=el('label','field','Wachtwoord');const inp=el('input');inp.type='password';inp.autocomplete='off';lab.append(inp);
-  const msg=el('div','msgbox');msg.hidden=true;const go=el('button','btn primary','Openen');go.type='submit';go.style.marginTop='12px';f.append(lab,go,msg);bd.append(f);inp.focus();
+$('adminBack').onclick=()=>{history.pushState(null,'',location.pathname+location.search);showAdminPage(false)};
+function showAdminPage(show){
+  $('adminPage').hidden=!show;
+  document.querySelector('.app').hidden=show;
+  if(show&&!adminPageUnlocked)renderAdminLock();
+  if(!show){adminPageUnlocked=false;$('adminContent').hidden=true;}
+}
+function renderAdminLock(){
+  adminPageUnlocked=false;
+  const lock=$('adminLock'),content=$('adminContent');content.hidden=true;content.textContent='';lock.hidden=false;lock.textContent='';
+  const wrap=el('div','adminLock');wrap.append(el('div','logo','🐻'),el('h1',null,'Adminpaneel'),el('p','muted','Deze pagina is vergrendeld. Voer het beheerderswachtwoord in om verder te gaan.'));
+  const f=el('form');f.noValidate=true;const lab=el('label','field','Beheerderswachtwoord');const inp=el('input');inp.type='password';inp.autocomplete='current-password';inp.required=true;lab.append(inp);
+  const msg=el('div','msgbox');msg.hidden=true;const go=el('button','btn primary','Ontgrendelen');go.type='submit';go.style.marginTop='12px';go.style.width='100%';f.append(lab,go,msg);wrap.append(f);lock.append(wrap);inp.focus();
   f.onsubmit=async e=>{
-    e.preventDefault();msg.className='msgbox err';
-    if(Date.now()<lockUntil){msg.textContent='Even wachten voor je het opnieuw probeert.';msg.hidden=false;return}
+    e.preventDefault();
+    if(Date.now()<lockUntil){msg.textContent='Even wachten voor je het opnieuw probeert.';msg.className='msgbox err';msg.hidden=false;return}
     go.disabled=true;go.textContent='Controleren…';msg.hidden=true;
     try{
-      if(await sha256(inp.value)===ADMIN_HASH){tries=0;renderAdmin();return}
+      if(await sha256(inp.value)===ADMIN_HASH){
+        const{data,error}=await db.rpc('am_i_admin');
+        if(error||!data){msg.textContent='Dit account heeft geen beheerdersrechten.';msg.className='msgbox err';msg.hidden=false;go.disabled=false;go.textContent='Ontgrendelen';return}
+        tries=0;amAdmin=true;adminPageUnlocked=true;lock.hidden=true;$('adminContent').hidden=false;renderAdmin();return;
+      }
       if(++tries>=5){tries=0;lockUntil=Date.now()+30000}
-      msg.textContent='Onjuist wachtwoord.';inp.value='';
-    }catch(err){msg.textContent='Er ging iets mis: '+((err&&err.message)||err);}
-    msg.hidden=false;go.disabled=false;go.textContent='Openen';
+      msg.textContent='Onjuist wachtwoord.';msg.className='msgbox err';inp.value='';
+    }catch(err){msg.textContent='Er ging iets mis: '+((err&&err.message)||err);msg.className='msgbox err';}
+    msg.hidden=false;go.disabled=false;go.textContent='Ontgrendelen';
   };
 }
+function adminLogin(){
+  if(location.hash!=='#admin')history.pushState(null,'',location.pathname+location.search+'#admin');
+  showAdminPage(true);
+}
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#admin')showAdminPage(true);
+  else showAdminPage(false);
+});
+// De startcontrole gebeurt zodra de adminstatusvariabelen zijn aangemaakt.
 function renderDiag(bd){
   const info=[['Ingelogd als',me?'Actief':'niet ingelogd'],['Gebruikersnaam',profile?profile.username:'-'],['Gebruikers-ID',me?me.id:'-'],['Realtime',rtStatus],['Pagina',location.href.slice(0,60)]];
   info.forEach(([k,v])=>{const r=el('div','row');r.append(el('b',null,k),el('span','muted',v));bd.append(r)});
@@ -761,7 +976,7 @@ function renderDiag(bd){
       try{v.textContent='✓ '+await fn();v.style.color='#1d7a52'}catch(e){v.textContent='✗ '+((e&&e.message)||e);v.style.color='#b43b3b'}
     }
   });run.style.margin='14px 0 6px';
-  bd.append(run,out,el('p','muted','Dit paneel toont alleen wat jouw eigen account mag zien. Het is een gemaksslot en geen beveiliging.'));
+  bd.append(run,out,el('p','muted','De wachtwoordvergrendeling is een extra toegangsscherm. Supabase moet alle beheeracties daarnaast server-side controleren.'));
 }
 
 
@@ -839,6 +1054,7 @@ function renderPairs(c){
 }
 // ---------- Onderhoud: balk, scherm, timer ----------
 let SS=null,ssOff=0,amAdmin=false,adminFor=null,showLogin=false;
+if(location.hash==='#admin')showAdminPage(true);
 const remainMs=()=>SS&&SS.countdown_to?new Date(SS.countdown_to).getTime()-(Date.now()+ssOff):null;
 const siteBlocked=()=>{const r=remainMs();return !!SS&&(SS.maintenance_on||(r!==null&&r<=0))};
 function fmtT(ms){const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60,p=n=>String(n).padStart(2,'0');return h?h+':'+p(m)+':'+p(s):m+':'+p(s)}
@@ -891,15 +1107,16 @@ function renderUsers(c){
   const search=async()=>{out.textContent='';out.append(el('p','muted','Zoeken…'));
     const{data,error}=await db.rpc('admin_find_users',{p_q:inp.value.trim()});out.textContent='';
     if(error){adminErr(out,error);return}
-    if(!data.length){out.append(el('p',null,'Niemand gevonden.'));return}
+    if(!data||!data.length){out.append(el('p',null,'Niemand gevonden.'));return}
     out.append(el('div','sec',data.length+' RESULTA'+(data.length===1?'AT':'TEN')));
-    data.forEach(u=>out.append(row(u.uname,[btn('Bekijk','primary',async()=>showUser(c,u))])))};
+    data.forEach(u=>out.append(row(u.uname,[btn('Bekijk','primary',async()=>showUser(c,u))]))) };
   f.onsubmit=e=>{e.preventDefault();search()};search();
 }
 async function showUser(c,u){
   c.textContent='';c.append(btn('← Terug','secondary',async()=>{c.textContent='';renderUsers(c)}),el('h3',null,u.uname));
   const d=s=>s?new Date(s).toLocaleDateString('nl-BE'):'-';
   kv(c,'Lid sinds',d(u.joined));kv(c,'Laatst ingelogd',u.last_seen?new Date(u.last_seen).toLocaleString('nl-BE'):'-');kv(c,'Berichten',u.sent+' verstuurd · '+u.received+' ontvangen');
+  const banBtn=btn('Gebruiker verbannen','danger',async()=>openBanForm(c,u));c.append(banBtn);
   const ld=el('p','muted','Laden…');c.append(ld);
   const{data,error}=await db.rpc('admin_user_overview',{p_user:u.uid});ld.remove();
   if(error){adminErr(c,error);return}
@@ -911,27 +1128,70 @@ async function showUser(c,u){
   data.groups.forEach(g=>kv(c,g.gname,g.members+' leden · '+g.msgs+' berichten van '+u.uname));
   c.append(el('p','muted','→ verstuurd door '+u.uname+', ← ontvangen. Enkel wie met wie praat, nooit de inhoud. Elke opzoeking wordt vastgelegd in admin_audit.'));
 }
-function renderAdmin(tab){
-  tab=tab||'status';const bd=$('m3Body');bd.textContent='';
-  const tabs=el('div','tabs'),c=el('div');
-  [['status','Status'],['reports','Meldingen'],['pairs','Gesprekken'],['maint','Onderhoud'],['users','Gebruikers'],['diag','Diagnose']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderAdmin(k);tabs.append(b)});
-  bd.append(tabs,c);
-  if(!me){c.append(el('p',null,'Log eerst in om het paneel te gebruiken.'));return}
-  ({status:renderStatus,reports:renderReports,pairs:renderPairs,maint:renderMaint,users:renderUsers,diag:renderDiag})[tab](c);
-}
-function renderTheme(c){
-  const X=window.__xmas,current=()=>X?X.get():'christmas';
-  const themes=[['christmas','🎄','Kerst','Rood, groen, lichtjes en sneeuw'],['halloween','🎃','Halloween','Pompoenoranje en mysterieus paars'],['summer','☀️','Zomer','Fris turquoise en zonnig geel'],['newyear','🎆','Nieuwjaar','Donkerblauw met gouden accenten'],['easter','🐣','Pasen','Zachte lentekleuren en pastel'],['classic','🐻','Klassiek','Het vertrouwde blauwe ChatieChat']];
-  c.append(el('div','sec','KIES JE THEMA'));
-  const grid=el('div','ggrid');
-  themes.forEach(([id,emoji,name,desc])=>{
-    const b=el('button','gcard');b.type='button';b.style.border=current()===id?'2px solid var(--blue)':'1px solid var(--line)';b.setAttribute('aria-pressed',String(current()===id));
-    b.append(el('div','ge',emoji),el('strong',null,name),el('small',null,desc));if(current()===id)b.append(el('em',null,'✓ Actief'));
-    b.onclick=()=>{if(!X)return;X.set(id);renderTheme(c);flash(name+'thema staat aan.','ok')};grid.append(b);
+function openBanForm(c,u){
+  c.textContent='';c.append(btn('← Terug naar gebruiker','secondary',async()=>showUser(c,u)),el('h3',null,'Verbannen: '+u.uname));
+  const reasonLabel=el('label','field','Reden van de verbanning'),reason=el('textarea');reason.rows=3;reason.maxLength=500;reason.placeholder='Geef duidelijk aan waarom deze gebruiker wordt verbannen.';reasonLabel.append(reason);
+  const durationLabel=el('label','field','Duur'),duration=el('select');
+  [['60','1 uur'],['1440','24 uur'],['10080','7 dagen'],['43200','30 dagen'],['0','Permanent']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;duration.append(o)});durationLabel.append(duration);
+  const info=el('p','muted','De verbanning wordt pas actief als de beveiligde Supabase-functie dit bevestigt.');
+  const save=btn('Verbanning bevestigen','danger',async()=>{
+    const why=reason.value.trim();if(!why){flash('Vul eerst een reden in.','err');return}
+    const raw=duration.value,mins=raw==='0'?null:Number(raw);
+    const{error}=await db.rpc('admin_ban_user',{p_user:u.uid,p_reason:why,p_duration_minutes:mins});
+    if(error){adminErr(c,error);return}
+    flash('Verbanning opgeslagen.','ok');renderBans(c);
   });
-  c.append(grid,el('p','muted','Je keuze wordt bewaard in deze browser op dit toestel. Andere bezoekers kunnen hun eigen thema kiezen.'));
+  c.append(reasonLabel,durationLabel,save,info);
 }
-
+async function renderBans(c){
+  c.textContent='';c.append(el('h3',null,'Verbanningen beheren'));
+  const f=el('form'),lab=el('label','field','Zoek gebruiker op gebruikersnaam'),inp=el('input');inp.type='text';lab.append(inp);
+  const go=el('button','btn primary','Zoeken');go.type='submit';go.style.marginTop='10px';const results=el('div');f.noValidate=true;f.append(lab,go);c.append(f,results);
+  const search=async()=>{results.textContent='';results.append(el('p','muted','Zoeken…'));
+    const{data,error}=await db.rpc('admin_find_users',{p_q:inp.value.trim()});results.textContent='';
+    if(error){adminErr(results,error);return}
+    if(!data||!data.length){results.append(el('p',null,'Geen gebruikers gevonden.'));return}
+    data.forEach(u=>results.append(row(u.uname,[btn('Verbannen','danger',async()=>openBanForm(c,u))])));
+  };
+  f.onsubmit=e=>{e.preventDefault();search()};
+  const divider=el('div','sec','ACTIEVE VERBANNINGEN');const list=el('div');c.append(divider,list);
+  const load=async()=>{list.textContent='';list.append(el('p','muted','Verbanningen laden…'));
+    const{data,error}=await db.rpc('admin_list_bans');list.textContent='';
+    if(error){adminErr(list,error);return}
+    if(!data||!data.length){list.append(el('p',null,'Er zijn geen actieve verbanningen.'));return}
+    data.forEach(b=>{
+      const name=b.username||b.uname||'Onbekende gebruiker';
+      const expires=b.expires_at?new Date(b.expires_at).toLocaleString('nl-BE'):'Permanent';
+      const details=el('div');details.append(el('b',null,name),el('p','muted','Reden: '+(b.reason||'Geen reden opgegeven')) ,el('p','muted','Tot: '+expires));
+      const undo=btn('Opheffen','secondary',async()=>{
+        if(!confirm('De verbanning van '+name+' opheffen?'))return;
+        const{error:e}=await db.rpc('admin_unban_user',{p_user:b.user_id||b.uid});
+        if(e){adminErr(list,e);return}flash('Verbanning opgeheven.','ok');load();
+      });const r=el('div','row');r.append(details,undo);list.append(r);
+    });
+  };
+  c.append(btn('Lijst vernieuwen','secondary',load));search();load();
+}
+function renderAdmin(tab){
+  tab=tab||'status';const bd=$('adminContent');bd.textContent='';
+  const tabs=el('div','tabs'),c=el('div');
+  [['status','Status'],['reports','Meldingen'],['pairs','Gesprekken'],['maint','Onderhoud'],['users','Gebruikers'],['bans','Verbanningen'],['theme','Thema'],['diag','Diagnose']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderAdmin(k);tabs.append(b)});
+  bd.append(tabs,c);
+  if(!me||!amAdmin){c.append(el('p',null,'Je hebt geen beheerdersrechten.'));return}
+  ({status:renderStatus,reports:renderReports,pairs:renderPairs,maint:renderMaint,users:renderUsers,bans:renderBans,theme:renderTheme,diag:renderDiag})[tab](c);
+}
+async function renderTheme(c){
+  const themes=[['christmas','🎄','Kerst','Rood, groen, lichtjes en sneeuw'],['halloween','🎃','Halloween','Pompoenoranje en mysterieus paars'],['summer','☀️','Zomer','Fris turquoise en zonnig geel'],['newyear','🎆','Nieuwjaar','Donkerblauw met gouden accenten'],['easter','🐣','Pasen','Zachte lentekleuren en pastel'],['ocean','🌊','Oceaan','Fris blauw met zeegolven'],['forest','🌲','Bos','Rustig groen en natuurtinten'],['lavender','💜','Lavendel','Paars met zachte pastelkleuren'],['rose','🌸','Roze','Warme roze- en bloesemtinten'],['autumn','🍂','Herfst','Warme oranje- en bruintinten'],['space','🚀','Ruimte','Donker sterrenstelsel met paarse accenten'],['classic','🐻','Klassiek','Het vertrouwde blauwe ChatieChat']];
+  c.append(el('div','sec','THEMA VOOR IEDEREEN'));
+  c.append(el('p','muted','Kies één thema. Zodra je het activeert, verschijnt het automatisch bij alle gebruikers. Je kunt het later opnieuw wijzigen.'));
+  const status=el('div','msgbox','Huidig thema laden…');c.append(status);
+  const grid=el('div','ggrid');c.append(grid);
+  const{data,error}=await db.from('chatiechat_theme').select('theme').eq('id',1).maybeSingle();
+  if(error||!data){status.className='msgbox err';status.textContent='Thema-instelling niet beschikbaar. Voer eerst het SQL-script uit dat bij deze update hoort.';return}
+  let active=data.theme;
+  const draw=()=>{grid.textContent='';themes.forEach(([id,emoji,name,desc])=>{const b=el('button','gcard');b.type='button';b.style.border=active===id?'2px solid var(--blue)':'1px solid var(--line)';b.setAttribute('aria-pressed',String(active===id));b.append(el('div','ge',emoji),el('strong',null,name),el('small',null,desc));if(active===id)b.append(el('em',null,'✓ Actief voor iedereen'));b.onclick=async()=>{if(active===id)return;b.disabled=true;const{error:e}=await db.from('chatiechat_theme').update({theme:id,updated_at:new Date().toISOString()}).eq('id',1);b.disabled=false;if(e){flash('Thema wijzigen mislukt: '+e.message,'err');return}active=id;window.__xmas?.set(id);status.className='msgbox ok';status.textContent='Het thema '+name+' staat nu aan voor iedereen.';draw()};grid.append(b)})};
+  status.className='msgbox ok';status.textContent='Actief thema: '+(themes.find(t=>t[0]===active)?.[2]||active);draw();
+}
 
 // ---------- Nieuw gesprek (met iedereen, tenzij geblokkeerd) ----------
 function renderNewChatM(){
@@ -1093,6 +1353,7 @@ function renderSettings(tab){
     const mode=el('select','sel');[['light','Licht'],['dark','Donker']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;mode.append(o)});mode.value=S.mode||'light';mode.onchange=()=>{S.mode=mode.value;saveS()};
     const sl=el('select','sel');[['13','Klein'],['15','Normaal'],['17','Groot']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;sl.append(o)});sl.value=S.size;sl.onchange=()=>{S.size=sl.value;saveS()};
     bd.append(sRow('Weergave','Kies zelf: licht of donker. Dit geldt alleen voor jouw account op dit toestel.',mode),sRow('Lettergrootte berichten',null,sl),sRow('Compacte berichten','Minder ruimte rond elk bericht',sSwitch('compact')),sRow('Tijdstip verbergen','Geen uur onder elk bericht',sSwitch('notime')));
+
   }else if(tab==='privacy'){
     const go=(l,m)=>btn(l,'secondary',async()=>{closeModal();openM2(m)});
     bd.append(sRow('Blokkeerlijst','Bekijk of deblokkeer gebruikers',go('Openen','blocks')),sRow('Mijn vriendencode','Wie hem invoert, wordt je vriend',go('Tonen','code')),
@@ -1109,11 +1370,39 @@ $('profileButton').onclick=openProfile;$('closeModal').onclick=closeModal;
 $('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal()};
 applyS();
 
+// Koppel de drie inklapknoppen één keer bij het laden van de pagina.
+// Dit hoort niet in setAvatar(): anders werken de knoppen pas na een avatarwijziging.
+(function initSidebarFolds(){
+  const appRoot=document.querySelector('.app');
+  if(!appRoot)return;
+  const fold=(id,cls)=>{
+    const b=$(id);
+    if(!b || b.dataset.foldBound==='1')return;
+    b.dataset.foldBound='1';
+    const update=()=>{
+      const collapsed=appRoot.classList.contains(cls);
+      b.textContent=collapsed?'›':'‹';
+      b.setAttribute('aria-expanded',String(!collapsed));
+      b.title=collapsed?'Zijbalk uitklappen':'Zijbalk inklappen';
+    };
+    b.addEventListener('click',()=>{
+      appRoot.classList.toggle(cls);
+      update();
+    });
+    update();
+  };
+  fold('foldSide','fold-side');
+  fold('foldChats','fold-fbar');
+  fold('foldChannels','fold-cbar');
+})();
+
 document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>flash(b.dataset.soon,'info'));
 
 (async function init(){
   if(!window.supabase){document.body.innerHTML='<p style="padding:30px">De Supabase-bibliotheek kon niet geladen worden. Controleer je internetverbinding en herlaad de pagina.</p>';return}
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const syncTheme=async()=>{try{const{data}=await db.from('chatiechat_theme').select('theme').eq('id',1).maybeSingle();if(data&&data.theme&&window.__xmas)window.__xmas.set(data.theme)}catch(e){}};
+  await syncTheme();setInterval(syncTheme,15000);
   db.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')recovering=true;setTimeout(()=>showState(session),0)});
   const{data}=await db.auth.getSession();
   await showState(data.session);
@@ -1122,7 +1411,7 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>flash(b.datase
 // 🎨 Seizoensthema's voor ChatieChat.
 (function(){
   const KEY='cc_theme';
-  const THEMES={christmas:{logo:'🎅',auth:'🎄',color:'#165b33',items:['❄','❄','✨','🎄']},halloween:{logo:'🎃',auth:'👻',color:'#5b287c',items:['🎃','🦇','✨','🕸️']},summer:{logo:'☀️',auth:'🌴',color:'#087d91',items:['☀️','🌴','🌺','🐚']},newyear:{logo:'🎆',auth:'🥂',color:'#191a34',items:['✨','🎆','⭐','🎉']},easter:{logo:'🐣',auth:'🐰',color:'#4b8958',items:['🌸','🐣','🌷','🥚']},classic:{logo:'🐻',auth:'🐻',color:'#2878d0',items:[]}};
+  const THEMES={christmas:{logo:'🎅',auth:'🎄',color:'#165b33',items:['❄','❄','✨','🎄']},halloween:{logo:'🎃',auth:'👻',color:'#5b287c',items:['🎃','🦇','✨','🕸️']},summer:{logo:'☀️',auth:'🌴',color:'#087d91',items:['☀️','🌴','🌺','🐚']},newyear:{logo:'🎆',auth:'🥂',color:'#191a34',items:['✨','🎆','⭐','🎉']},easter:{logo:'🐣',auth:'🐰',color:'#4b8958',items:['🌸','🐣','🌷','🥚']},ocean:{logo:'🌊',auth:'🐬',color:'#087eaa',items:['🌊','🐚','🐬','🫧']},forest:{logo:'🌲',auth:'🍃',color:'#397b50',items:['🍃','🌿','🌲','🍄']},lavender:{logo:'💜',auth:'🪻',color:'#8866c5',items:['💜','🪻','✨','🌙']},rose:{logo:'🌸',auth:'🌷',color:'#d45b88',items:['🌸','🌷','💗','🌺']},autumn:{logo:'🍂',auth:'🍁',color:'#b96832',items:['🍂','🍁','🌰','🍄']},space:{logo:'🚀',auth:'🌌',color:'#191a36',items:['⭐','✨','🪐','☄️']},classic:{logo:'🐻',auth:'🐻',color:'#2878d0',items:[]}};
   let decor=null;
   function get(){try{const v=localStorage.getItem(KEY);return THEMES[v]?v:'christmas'}catch(e){return 'christmas'}}
   function makeDecor(theme){
