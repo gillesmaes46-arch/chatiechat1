@@ -44,7 +44,7 @@ button,input{font:inherit}[hidden]{display:none!important}
 .authcard .btn{width:100%;margin-top:18px}.switch{text-align:center;font-size:13px;margin-top:14px;color:var(--muted)}.switch a{color:var(--blue);font-weight:650;cursor:pointer}
 .msgbox{margin-top:14px;padding:10px 12px;border-radius:11px;font-size:13px}.msgbox.err{background:#fff0f0;color:#b43b3b}.msgbox.ok{background:#e9f9f1;color:#1d7a52}
 .messages{flex-direction:column;gap:8px}.msg{max-width:75%;padding:10px 14px;border-radius:17px 17px 5px 17px;background:linear-gradient(135deg,#2878d0,#226dc3);color:#fff;align-self:flex-end;overflow-wrap:anywhere;white-space:pre-wrap}.msg.theirs{background:#fff;color:var(--ink);border:1px solid #dfe8f4;border-radius:17px 17px 17px 5px;align-self:flex-start}.msg small{display:block;opacity:.7;text-align:right;font-size:10px;margin-top:3px}
-.composer{display:flex;align-items:center;gap:11px;padding:15px 20px;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:1px solid #e0e7f0;background:#f8fafd;border-radius:16px;padding:13px 17px;outline:none}.composer input:focus{background:#fff;border-color:#82b5ef;box-shadow:0 0 0 4px #2878d014}.composer input:disabled{opacity:.6}.send{border:0;background:linear-gradient(145deg,#3289e2,#1767bf);color:#fff;border-radius:14px;width:45px;height:45px;font-size:19px;cursor:pointer}.send:disabled{opacity:.5;cursor:default}
+.composer{display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:15px 20px;border-top:1px solid var(--line)}#replyPreview{flex:0 0 100%;padding:8px 12px;border-left:3px solid var(--blue);background:var(--blue2);border-radius:8px;font-size:12px;color:var(--ink)}#replyPreview button{float:right;border:0;background:transparent;cursor:pointer;font-size:16px}.composer input{flex:1;min-width:0;border:1px solid #e0e7f0;background:#f8fafd;border-radius:16px;padding:13px 17px;outline:none}.composer input:focus{background:#fff;border-color:#82b5ef;box-shadow:0 0 0 4px #2878d014}.composer input:disabled{opacity:.6}.send{border:0;background:linear-gradient(145deg,#3289e2,#1767bf);color:#fff;border-radius:14px;width:45px;height:45px;font-size:19px;cursor:pointer}.send:disabled{opacity:.5;cursor:default}
 .convlabel{font-size:10px;font-weight:750;letter-spacing:1px;color:#8a98ad;padding:12px 9px 6px}.conv{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.conv small{display:block;font-weight:400;color:#8a98ad;font-size:11px;margin-left:32px;overflow:hidden;text-overflow:ellipsis}
 .field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin-top:5px;outline:none;font:inherit;font-weight:400;min-height:110px;resize:vertical;color:var(--ink)}.field textarea:focus{border-color:#82b5ef;box-shadow:0 0 0 3px #2878d014}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.rep{padding:10px 0;border-top:1px solid #edf1f7;font-size:13px}.rep small{display:block;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.rep p{margin:4px 0;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}.modal{position:relative}.modal h2{padding-right:42px}.x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;border-radius:11px;background:#f0f3f8;color:#40516b;font-size:17px;line-height:1;cursor:pointer}.x:hover{background:#e3e9f2}
 .code{font-weight:750;letter-spacing:2px;font-size:20px;text-align:center;padding:15px;background:#f3f7fd;border:1px solid #e5edf8;border-radius:13px;margin:12px 0}.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #edf1f7}.row b{flex:1;overflow-wrap:anywhere}.sm{padding:7px 11px;font-size:12px}.sec{font-size:11px;font-weight:750;letter-spacing:1px;color:#8a98ad;margin:16px 0 4px}
@@ -63,6 +63,7 @@ button,input{font:inherit}[hidden]{display:none!important}
 .chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #edf1f7}.sel{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 .msg{font-size:var(--msgsize,15px)}body.compact .msg{padding:6px 12px}body.notime .msg small{display:none}
 .attach{border:0;background:#f0f3f8;border-radius:14px;width:45px;height:45px;font-size:19px;cursor:pointer}.attach:disabled,#msgInput:disabled+.attach{opacity:.5;pointer-events:none}
+.msgtools{display:flex;gap:6px;justify-content:flex-end;margin-top:5px}.msgact{border:0;border-radius:8px;padding:4px 7px;background:#ffffff24;color:inherit;font-size:11px;cursor:pointer}.theirs .msgact{background:#eef3fb;color:#40516b}.msgact.delete{background:#ffffff30}.theirs .msgact.delete{background:#fff0f0;color:#b43b3b}
 .fil img{display:block;max-width:240px;max-height:240px;border-radius:12px;margin:2px 0 6px;cursor:zoom-in;background:#e9eef7}.fbtn{border:0;border-radius:10px;padding:6px 10px;background:#ffffff26;color:inherit;font:inherit;font-size:13px;text-align:left;max-width:100%;overflow-wrap:anywhere;cursor:pointer}.theirs .fbtn{background:#eef3fb}
 @media(max-width:680px){.fbar .paneltitle,.convlabel{display:none}.fbar .nav.conv{font-size:0;justify-content:center}.fbar .nav.conv span{font-size:15px}.fsec{justify-content:center}.fsec span{display:none}.fbar{width:64px}.fhead b,.fitem .t,.req,.fempty{display:none}.fhead{justify-content:center;padding:14px 0 8px}.fitem{justify-content:center;padding:8px 0}.conv small{display:none}body{padding:0}.app{height:100vh;min-height:0;border-radius:0;border:0}.top{height:60px;padding:0 15px}.side{width:70px;padding:10px 6px}.profile{justify-content:center;padding:8px 0 16px}.profile>div:last-child,.nav label,.sidefoot{display:none}.nav{text-align:center;padding:12px 4px}.nav span{width:auto}.chathead{padding:14px}.chathead h1{font-size:19px}.messages{padding:15px}}
 #siteBar{position:fixed;top:0;left:0;right:0;z-index:60;background:#fff4d6;color:#7a5200;border-bottom:1px solid #f0d58a;padding:9px 16px;text-align:center;font-size:14px;font-weight:650}
@@ -185,6 +186,38 @@ body[data-theme="easter"] .sw.on{background:#6caa70}
 @keyframes seasonFall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#seasonalDecor{display:none}}
 </style>
+<style id="darkModeCss">
+body.cc-dark{background:radial-gradient(circle at 12% 8%,#20283a 0,transparent 36%),radial-gradient(circle at 90% 92%,#24243a 0,transparent 32%),#111522;color:#e8edf7}
+body.cc-dark .app{background:#191f2d;border-color:#30394b;box-shadow:0 28px 90px #0008}
+body.cc-dark .side,body.cc-dark .fbar{background:#1d2534;border-color:#30394b}
+body.cc-dark .profile{border-color:#30394b}body.cc-dark .profile:hover,body.cc-dark .fitem:hover,body.cc-dark .fitem.active,body.cc-dark .nav:hover,body.cc-dark .nav.active{background:#2a3548;color:#eaf1ff}
+body.cc-dark .nav{color:#bdc8da}body.cc-dark .chathead,body.cc-dark .composer{background:#191f2d;border-color:#30394b}
+body.cc-dark .messages{background:linear-gradient(#171e2b,#141a26)}body.cc-dark .chathead h1,body.cc-dark .empty h2{color:#e8edf7}
+body.cc-dark .empty,body.cc-dark .muted,body.cc-dark .fempty,body.cc-dark .fitem small{color:#a6b2c6}
+body.cc-dark .empty .bubble{background:#293448}body.cc-dark .msg.theirs{background:#283346;color:#edf2fb;border-color:#3a465b}
+body.cc-dark .composer input,body.cc-dark .field input,body.cc-dark .field textarea,body.cc-dark .sel{background:#242e40;color:#edf2fb;border-color:#3b4960}
+body.cc-dark .composer input:focus,body.cc-dark .field input:focus,body.cc-dark .field textarea:focus{background:#29364a}
+body.cc-dark .modal,body.cc-dark .authcard{background:#202a3a;color:#edf2fb;border-color:#3a465b}
+body.cc-dark .modal p,body.cc-dark .authcard>p{color:#aebbd0}body.cc-dark .authwrap{background:linear-gradient(#171e2b,#141a26)}
+body.cc-dark .secondary,body.cc-dark .x,body.cc-dark .attach{background:#303b50;color:#e4ebf7}
+body.cc-dark .code{background:#263247;border-color:#3b4960;color:#edf2fb}
+body.cc-dark .rep,body.cc-dark .row,body.cc-dark .srow,body.cc-dark .chk{border-color:#344055}
+body.cc-dark .theirs .msgact,body.cc-dark .theirs .fbtn{background:#35435a;color:#edf2fb}
+body.cc-dark .theirs .msgact.delete{background:#50343b;color:#ffd9df}
+body.cc-dark .fadd,body.cc-dark .fsec button{background:#303d53;color:#dce8ff}
+body.cc-dark .convlabel,body.cc-dark .fsec,body.cc-dark .sec{color:#a6b2c6}
+body.cc-dark #maint{background:radial-gradient(circle at 20% 15%,#20283a 0,transparent 40%),radial-gradient(circle at 85% 90%,#24243a 0,transparent 35%),#111522;color:#edf2fb}
+body.cc-dark #maint p{color:#aebbd0}
+/* Extra leesbare tekstkleuren in de donkere weergave */
+body.cc-dark :is(h1,h2,h3,h4,p,label,.field,.paneltitle,.fhead,.profile strong,.conv,.fitem strong,.chathead p,.switch,.modal,.authcard,.rep,.row,.srow,.chk,.req){color:#e8edf7!important}
+body.cc-dark :is(.muted,.hint,.sec,.convlabel,.fsec,.sidefoot,.fitem small,.rep small,.srow small,.modal p,.authcard>p,.empty,.fempty){color:#aebbd0!important}
+body.cc-dark .nav{color:#cbd6e8!important}
+body.cc-dark .field input,body.cc-dark .field textarea,body.cc-dark .composer input,body.cc-dark .sel{color:#f1f5fc!important}
+body.cc-dark .field input::placeholder,body.cc-dark .field textarea::placeholder,body.cc-dark .composer input::placeholder{color:#aebbd0!important;opacity:1}
+body.cc-dark .msg:not(.theirs){color:#fff!important}
+body.cc-dark .msg.theirs{color:#f1f5fc!important}
+body.cc-dark .secondary,body.cc-dark .x,body.cc-dark .attach,body.cc-dark .theirs .msgact,body.cc-dark .theirs .fbtn{color:#edf2fb!important}
+</style>
 
 <script>window.XMAS_DEFAULT=true;try{var _v=localStorage.getItem("cc_xmas");if(_v===null?!window.XMAS_DEFAULT:_v==="0")document.getElementById("xmasCss").disabled=true}catch(e){}</script>
 <style>/* ===== 🎮 SPELLETJES ===== */
@@ -245,7 +278,7 @@ body[data-theme="easter"] .sw.on{background:#6caa70}
   <header class="chathead" style="display:flex;align-items:center;gap:12px"><div><h1 id="chatTitle">Welkom bij ChatieChat</h1><p id="status">Kies een gesprek of voeg een vriend toe.</p></div><button class="btn secondary" id="groupBtn" hidden style="margin-left:auto">Groepsinfo</button><button class="btn secondary" id="blockBtn" hidden style="margin-left:auto">⚙ Instellingen</button></header>
   <div class="toast" id="toast"></div>
   <section class="messages" id="messages"></section>
-  <form class="composer" id="sendForm"><input id="msgInput" type="text" placeholder="Kies eerst een gesprek..." autocomplete="off" maxlength="2000" disabled><button type="button" class="attach" id="attachBtn" title="Bestand versturen" aria-label="Bestand versturen">📎</button><input type="file" id="fileInput" hidden><button class="send" id="sendBtn" aria-label="Versturen" disabled>➤</button></form>
+  <form class="composer" id="sendForm"><div id="replyPreview" hidden></div><input id="msgInput" type="text" placeholder="Kies eerst een gesprek..." autocomplete="off" maxlength="2000" disabled><button type="button" class="attach" id="attachBtn" title="Bestand versturen" aria-label="Bestand versturen">📎</button><input type="file" id="fileInput" hidden><button class="send" id="sendBtn" aria-label="Versturen" disabled>➤</button></form>
 </main></div>
 </div>
 
@@ -304,8 +337,8 @@ function setMode(m){
 
 async function loadProfile(){
   const{data,error}=await db.from('profiles').select('id,username,avatar_path').eq('id',me.id).maybeSingle();
-  if(error){profile=null;$('username').textContent=me.email;flash('Profiel laden mislukt: '+error.message,'err');return}
-  if(!data){profile=null;$('username').textContent=me.email;flash('Er is nog geen profiel voor dit account (de trigger heeft er geen aangemaakt).','err');return}
+  if(error){profile=null;$('username').textContent='Mijn profiel';flash('Profiel laden mislukt: '+error.message,'err');return}
+  if(!data){profile=null;$('username').textContent='Mijn profiel';flash('Er is nog geen profiel voor dit account (de trigger heeft er geen aangemaakt).','err');return}
   profile=data;$('username').textContent=data.username;avatars[me.id]=data.avatar_path||null;paintMe();
 }
 
@@ -321,7 +354,7 @@ async function showState(session){
 }
 
 // ---------- Chat ----------
-let groups=new Map(),botMsgs=[],avatars={},personId=null,PP={};
+let groups=new Map(),botMsgs=[],avatars={},personId=null,PP={},replyTarget=null;
 try{PP=JSON.parse(localStorage.getItem('cc_people')||'{}')}catch{}
 const savePP=()=>{try{localStorage.setItem('cc_people',JSON.stringify(PP))}catch{}};
 const dn=id=>(PP[id]&&PP[id].nick)||names[id]||'onbekend';
@@ -462,10 +495,34 @@ function showNone(){
 function addMsg(m){
   if(shown.has(m.id))return;shown.add(m.id);
   const bx=$('messages');const e=bx.querySelector('.empty');if(e)e.remove();
-  const d=document.createElement('div');d.className='msg'+(m.sender_id===me.id?'':' theirs');
-  if(sel&&sel.group&&m.sender_id!==me.id){const gb=el('b','gn',dn(m.sender_id));gb.style.cursor='pointer';gb.title='Instellingen voor deze persoon';gb.onclick=()=>openPerson(m.sender_id);d.append(gb)};if(m.file_path){d.append(fileEl(m));if(m.content&&m.content!=='📎 '+m.file_name)d.append(document.createTextNode(m.content))}else d.append(document.createTextNode(m.content));const s=document.createElement('small');s.textContent=hhmm(m.created_at);d.append(s);
-  bx.append(d);bx.scrollTop=bx.scrollHeight;
+  const d=document.createElement('div');d.className='msg'+(m.sender_id===me.id?'':' theirs');d.dataset.messageId=m.id;
+  if(sel&&sel.group&&m.sender_id!==me.id){const gb=el('b','gn',dn(m.sender_id));gb.style.cursor='pointer';gb.title='Instellingen voor deze persoon';gb.onclick=()=>openPerson(m.sender_id);d.append(gb)}
+  if(m.file_path){d.append(fileEl(m));if(m.content&&m.content!=='📎 '+m.file_name)d.append(document.createTextNode(m.content))}else d.append(document.createTextNode(m.content||''));
+  const s=document.createElement('small');s.textContent=hhmm(m.created_at);d.append(s);
+  const tools=el('div','msgtools');
+  const reply=el('button','msgact','↩ Reageren');reply.type='button';reply.onclick=()=>setReply(m);tools.append(reply);
+  if(m.sender_id===me.id){const del=el('button','msgact delete','Verwijderen');del.type='button';del.onclick=()=>deleteMessage(m);tools.append(del)}
+  d.append(tools);bx.append(d);bx.scrollTop=bx.scrollHeight;
 }
+function setReply(m){
+  replyTarget={id:m.id,sender_id:m.sender_id,content:m.content||('📎 '+(m.file_name||'bestand'))};
+  const preview=$('replyPreview');preview.hidden=false;preview.textContent='Antwoord op '+(m.sender_id===me.id?'jezelf':dn(m.sender_id))+': '+replyTarget.content.slice(0,120);
+  const x=el('button',null,'×');x.type='button';x.title='Antwoord annuleren';x.onclick=clearReply;preview.append(x);$('msgInput').focus();
+}
+function clearReply(){replyTarget=null;$('replyPreview').hidden=true;$('replyPreview').textContent=''}
+async function deleteMessage(m){
+  if(!confirm('Dit bericht definitief verwijderen?'))return;
+  const table=sel&&sel.group?'group_messages':'messages';
+  const{data,error}=await db.from(table).delete().eq('id',m.id).eq('sender_id',me.id).select('id');
+  if(error){flash('Verwijderen mislukt: '+error.message,'err');return}
+  if(!data||!data.length){flash('Bericht niet verwijderd. Controleer de DELETE-policy in Supabase.','err');return}
+  const node=$('messages').querySelector('[data-message-id="'+CSS.escape(m.id)+'"]');if(node)node.remove();shown.delete(m.id);flash('Bericht verwijderd.','ok');
+}
+function removeMessage(m,group=false){
+  if(!sel||!!sel.group!==group)return;
+  const node=$('messages').querySelector('[data-message-id="'+CSS.escape(m.id)+'"]');if(node)node.remove();shown.delete(m.id);
+}
+
 async function openChat(id){
   await fillNames([id]);sel={id,username:dn(id)};shown=new Set();
   $('chatTitle').textContent=sel.username;$('status').textContent='Privégesprek';
@@ -510,8 +567,8 @@ $('sendForm').onsubmit=async e=>{
   e.preventDefault();if(!sel)return;const text=$('msgInput').value.trim();if(!text)return;
   if(sel.bot){await askBot(text);return}
   if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
-  $('sendBtn').disabled=true;const ok=await postMsg(sel,text);$('sendBtn').disabled=false;
-  if(ok)$('msgInput').value='';$('msgInput').focus();
+  $('sendBtn').disabled=true;const body=replyTarget?'↩ Antwoord op '+(replyTarget.sender_id===me.id?'jezelf':dn(replyTarget.sender_id))+': '+(replyTarget.content||'').slice(0,160)+'\n'+text:text;const ok=await postMsg(sel,body);$('sendBtn').disabled=false;
+  if(ok){$('msgInput').value='';clearReply()}$('msgInput').focus();
 };
 function fileEl(m){
   const w=el('div','fil'),isImg=/^image\/(png|jpe?g|gif|webp)$/.test(m.file_type||'');
@@ -522,18 +579,29 @@ function fileEl(m){
   b.onclick=async()=>{const u=await url();if(u)window.open(u,'_blank','noopener')};w.append(b);return w;
 }
 $('attachBtn').onclick=()=>{if(sel&&!sel.bot&&!$('msgInput').disabled)$('fileInput').click()};
-$('fileInput').onchange=async()=>{
-  const f=$('fileInput').files[0];$('fileInput').value='';if(!f||!sel)return;const t=sel;
+async function uploadChatFile(f,t=sel){
+  if(!f||!t||t.bot)return;
   if(f.size>10485760){flash('Bestand te groot (max. 10 MB).','err');return}
-  if(/\.(exe|bat|cmd|com|scr|msi|js|vbs|ps1|apk|jar)$/i.test(f.name)){flash('Dit bestandstype mag je niet versturen.','err');return}
-  const path=me.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random().toString(36).slice(2))+'-'+f.name.replace(/[^\w.\-]+/g,'_').slice(-80);
+  if(/\.(exe|bat|cmd|com|scr|msi|js|vbs|ps1|apk|jar)$/i.test(f.name||'')){flash('Dit bestandstype mag je niet versturen.','err');return}
+  const safeName=(f.name||'afbeelding.png').replace(/[^\w.\-]+/g,'_').slice(-80);
+  const path=me.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random().toString(36).slice(2))+'-'+safeName;
   flash('Bestand uploaden…','info');$('attachBtn').disabled=true;
   const up=await db.storage.from('chat-files').upload(path,f,{contentType:f.type||'application/octet-stream'});
   $('attachBtn').disabled=false;
   if(up.error){flash('Uploaden mislukt: '+(/bucket not found/i.test(up.error.message)?'de opslag "chat-files" ontbreekt (voer 06-bestanden.sql uit).':up.error.message),'err');return}
-  const cap=$('msgInput').value.trim(),name=f.name.slice(0,100);
+  const cap=$('msgInput').value.trim(),name=safeName.slice(0,100);
   if(await postMsg(t,cap||'📎 '+name,{file_path:path,file_name:name,file_type:f.type||'',file_size:f.size}))$('msgInput').value='';
-};
+}
+$('fileInput').onchange=async()=>{const f=$('fileInput').files[0];$('fileInput').value='';await uploadChatFile(f)};
+$('msgInput').addEventListener('paste',async e=>{
+  const items=[...(e.clipboardData?.items||[])];const item=items.find(x=>x.type&&x.type.startsWith('image/'));
+  if(!item||!sel||sel.bot)return;
+  const file=item.getAsFile();if(!file)return;e.preventDefault();
+  const ext=(file.type.split('/')[1]||'png').replace('jpeg','jpg');
+  const named=new File([file],'clipboard-afbeelding.'+ext,{type:file.type,lastModified:Date.now()});
+  await uploadChatFile(named,sel);
+});
+
 async function onNew(m){
   const o=m.sender_id===me.id?m.receiver_id:m.sender_id;
   await fillNames([o]);convs.set(o,{id:o,last:m.content,ts:m.created_at});renderConvs();
@@ -551,8 +619,10 @@ function setComposer(){
 function startRealtime(){
   // RLS bepaalt wat binnenkomt: je krijgt enkel berichten waar jij afzender of ontvanger van bent.
   chan=db.channel('messages-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>onNew(p.new))
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'messages'},p=>removeMessage(p.old,false))
     .on('postgres_changes',{event:'*',schema:'public',table:'friendships'},()=>refreshFriends())
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},p=>onNewGroup(p.new))
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'group_messages'},p=>removeMessage(p.old,true))
     .on('postgres_changes',{event:'*',schema:'public',table:'group_members'},()=>refreshGroups())
     .subscribe(st=>{rtStatus=st;if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')flash('Realtime-verbinding mislukt. Herlaad de pagina; controleer of messages in supabase_realtime staat.','err')});
 }
@@ -674,7 +744,7 @@ function adminLogin(){
   };
 }
 function renderDiag(bd){
-  const info=[['Ingelogd als',me?me.email:'niet ingelogd'],['Gebruikersnaam',profile?profile.username:'-'],['Gebruikers-ID',me?me.id:'-'],['Realtime',rtStatus],['Pagina',location.href.slice(0,60)]];
+  const info=[['Ingelogd als',me?'Actief':'niet ingelogd'],['Gebruikersnaam',profile?profile.username:'-'],['Gebruikers-ID',me?me.id:'-'],['Realtime',rtStatus],['Pagina',location.href.slice(0,60)]];
   info.forEach(([k,v])=>{const r=el('div','row');r.append(el('b',null,k),el('span','muted',v));bd.append(r)});
   const out=el('div');const run=btn('Verbindingstest uitvoeren','primary',async()=>{
     out.textContent='';
@@ -816,7 +886,7 @@ async function renderMaint(c){
   c.append(el('p','muted','Let op: een timer die is afgelopen blokkeert de site tot je de timer stopt of onderhoud beëindigt.'));
 }
 function renderUsers(c){
-  const f=el('form'),lab=el('label','field','Zoek op gebruikersnaam of e-mail'),inp=el('input');inp.type='text';lab.append(inp);
+  const f=el('form'),lab=el('label','field','Zoek op gebruikersnaam'),inp=el('input');inp.type='text';lab.append(inp);
   const go=el('button','btn primary','Zoeken');go.type='submit';go.style.marginTop='10px';const out=el('div');f.noValidate=true;f.append(lab,go);c.append(f,out);
   const search=async()=>{out.textContent='';out.append(el('p','muted','Zoeken…'));
     const{data,error}=await db.rpc('admin_find_users',{p_q:inp.value.trim()});out.textContent='';
@@ -829,7 +899,7 @@ function renderUsers(c){
 async function showUser(c,u){
   c.textContent='';c.append(btn('← Terug','secondary',async()=>{c.textContent='';renderUsers(c)}),el('h3',null,u.uname));
   const d=s=>s?new Date(s).toLocaleDateString('nl-BE'):'-';
-  kv(c,'E-mail',u.mail||'-');kv(c,'Lid sinds',d(u.joined));kv(c,'Laatst ingelogd',u.last_seen?new Date(u.last_seen).toLocaleString('nl-BE'):'-');kv(c,'Berichten',u.sent+' verstuurd · '+u.received+' ontvangen');
+  kv(c,'Lid sinds',d(u.joined));kv(c,'Laatst ingelogd',u.last_seen?new Date(u.last_seen).toLocaleString('nl-BE'):'-');kv(c,'Berichten',u.sent+' verstuurd · '+u.received+' ontvangen');
   const ld=el('p','muted','Laden…');c.append(ld);
   const{data,error}=await db.rpc('admin_user_overview',{p_user:u.uid});ld.remove();
   if(error){adminErr(c,error);return}
@@ -844,10 +914,10 @@ async function showUser(c,u){
 function renderAdmin(tab){
   tab=tab||'status';const bd=$('m3Body');bd.textContent='';
   const tabs=el('div','tabs'),c=el('div');
-  [['status','Status'],['reports','Meldingen'],['pairs','Gesprekken'],['maint','Onderhoud'],['users','Gebruikers'],['diag','Diagnose'],['theme','Thema']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderAdmin(k);tabs.append(b)});
+  [['status','Status'],['reports','Meldingen'],['pairs','Gesprekken'],['maint','Onderhoud'],['users','Gebruikers'],['diag','Diagnose']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderAdmin(k);tabs.append(b)});
   bd.append(tabs,c);
   if(!me){c.append(el('p',null,'Log eerst in om het paneel te gebruiken.'));return}
-  ({status:renderStatus,reports:renderReports,pairs:renderPairs,maint:renderMaint,users:renderUsers,diag:renderDiag,theme:renderTheme})[tab](tab==='diag'?c:c);
+  ({status:renderStatus,reports:renderReports,pairs:renderPairs,maint:renderMaint,users:renderUsers,diag:renderDiag})[tab](c);
 }
 function renderTheme(c){
   const X=window.__xmas,current=()=>X?X.get():'christmas';
@@ -988,9 +1058,9 @@ async function deleteAccount(){
 }
 
 // ---------- Instellingen (bewaard op dit toestel) ----------
-const DEF={notif:true,toast:true,sound:false,size:'15',compact:false,notime:false};
+const DEF={notif:true,toast:true,sound:false,size:'15',compact:false,notime:false,mode:'light'};
 let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem('cc_settings')||'{}')}}catch{}
-function applyS(){document.documentElement.style.setProperty('--msgsize',S.size+'px');document.body.classList.toggle('compact',!!S.compact);document.body.classList.toggle('notime',!!S.notime)}
+function applyS(){document.documentElement.style.setProperty('--msgsize',S.size+'px');document.body.classList.toggle('compact',!!S.compact);document.body.classList.toggle('notime',!!S.notime);document.body.classList.toggle('cc-dark',S.mode==='dark')}
 function saveS(){try{localStorage.setItem('cc_settings',JSON.stringify(S))}catch{}applyS()}
 function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12)}catch{}}
 function notify(t){if(S.toast)flash(t,'info');if(S.sound)beep();if(S.notif&&document.hidden&&'Notification' in window&&Notification.permission==='granted')new Notification('ChatieChat',{body:t})}
@@ -1011,7 +1081,7 @@ function renderSettings(tab){
       if(error){msg.textContent=nlError(error);return}
       if(!data||!data.length){msg.textContent='Niet opgeslagen: ontbrekende UPDATE-policy op profiles.';return}
       profile=data[0];names[me.id]=profile.username;$('username').textContent=profile.username;msg.textContent='Gebruikersnaam opgeslagen.';msg.className='msgbox ok'};
-    bd.append(el('div','sec','E-MAIL'),el('p',null,me?me.email:''),el('div','sec','WACHTWOORD'),
+    bd.append(el('div','sec','WACHTWOORD'),
       btn('Herstelmail sturen','secondary',async()=>{const{error}=await db.auth.resetPasswordForEmail(me.email,{redirectTo:redirectUrl()});flash(error?nlError(error):'Mail met herstellink verstuurd.',error?'err':'ok')}),
       el('div','sec','SESSIE'),btn('Uitloggen','danger',async()=>{const{error}=await db.auth.signOut();if(error)flash(nlError(error),'err');else closeModal()}),
       el('div','sec','ACCOUNT VERWIJDEREN'),el('p','muted','Dit verwijdert je account, je vrienden en je berichten definitief. Het kan niet ongedaan gemaakt worden.'),btn('Account verwijderen','danger',deleteAccount));
@@ -1020,8 +1090,9 @@ function renderSettings(tab){
       sRow('Melding in de app','Balk bovenaan bij een nieuw bericht',sSwitch('toast')),sRow('Geluid','Korte piep bij een nieuw bericht',sSwitch('sound')),
       el('p','muted','Browsertoestemming: '+('Notification' in window?Notification.permission:'niet ondersteund')));
   }else if(tab==='look'){
+    const mode=el('select','sel');[['light','Licht'],['dark','Donker']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;mode.append(o)});mode.value=S.mode||'light';mode.onchange=()=>{S.mode=mode.value;saveS()};
     const sl=el('select','sel');[['13','Klein'],['15','Normaal'],['17','Groot']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;sl.append(o)});sl.value=S.size;sl.onchange=()=>{S.size=sl.value;saveS()};
-    bd.append(sRow('Lettergrootte berichten',null,sl),sRow('Compacte berichten','Minder ruimte rond elk bericht',sSwitch('compact')),sRow('Tijdstip verbergen','Geen uur onder elk bericht',sSwitch('notime')));
+    bd.append(sRow('Weergave','Kies zelf: licht of donker. Dit geldt alleen voor jouw account op dit toestel.',mode),sRow('Lettergrootte berichten',null,sl),sRow('Compacte berichten','Minder ruimte rond elk bericht',sSwitch('compact')),sRow('Tijdstip verbergen','Geen uur onder elk bericht',sSwitch('notime')));
   }else if(tab==='privacy'){
     const go=(l,m)=>btn(l,'secondary',async()=>{closeModal();openM2(m)});
     bd.append(sRow('Blokkeerlijst','Bekijk of deblokkeer gebruikers',go('Openen','blocks')),sRow('Mijn vriendencode','Wie hem invoert, wordt je vriend',go('Tonen','code')),
@@ -1032,7 +1103,7 @@ function renderSettings(tab){
       el('p','muted','ChatieChat. Meldingen en weergave worden alleen op dit toestel bewaard.'));
   }
 }
-function openProfile(){$('mEmail').textContent=me?me.email:'';$('overlay').style.display='grid';renderSettings('account')}
+function openProfile(){$('mEmail').textContent='';$('overlay').style.display='grid';renderSettings('account')}
 function closeModal(){$('overlay').style.display='none'}
 $('profileButton').onclick=openProfile;$('closeModal').onclick=closeModal;
 $('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal()};
