@@ -70,7 +70,8 @@ body.hasbar{padding-top:56px}body.hasbar .app{height:min(820px,calc(100vh - 100p
 #maint{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 15%,#dcecff 0,transparent 40%),radial-gradient(circle at 85% 90%,#e4eaff 0,transparent 35%),#f5f8fd;display:grid;place-items:center;padding:24px;text-align:center}
 #maint .box{max-width:460px}#maint .big{font-size:64px}#maint h1{font-size:26px;margin:8px 0}#maint p{color:var(--muted);margin:0 0 6px}#maint .btn{margin-top:14px}
 @media(max-width:680px){body.hasbar{padding-top:44px}body.hasbar .app{height:calc(100vh - 44px)}}
-/* ===== 🎄 KERSTTHEMA ===== */
+</style>
+<style id="xmasCss">/* ===== 🎄 KERSTTHEMA ===== */
 :root{--blue:#c0262d;--blue2:#fdecec;--ink:#1f2a22;--muted:#7d706a;--line:#efe0da;--xgreen:#165b33;--xred:#c0262d;--xgold:#f2c14e}
 body{background:radial-gradient(circle at 10% 8%,#fde3df 0,transparent 36%),radial-gradient(circle at 92% 92%,#d9efe0 0,transparent 34%),#fbf6f0}
 .app{border-color:#ecd9d0;box-shadow:0 28px 90px #6b1d1f26;position:relative;z-index:1}
@@ -116,6 +117,32 @@ body{background:radial-gradient(circle at 10% 8%,#fde3df 0,transparent 36%),radi
 #snow i{position:absolute;top:-24px;color:#fff;font-style:normal;text-shadow:0 0 4px #8ba6c4,0 0 2px #8ba6c4;animation:xfall linear infinite;will-change:transform}
 @keyframes xfall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#snow{display:none}.top::after{animation:none}}
+</style>
+<script>window.XMAS_DEFAULT=true;try{var _v=localStorage.getItem("cc_xmas");if(_v===null?!window.XMAS_DEFAULT:_v==="0")document.getElementById("xmasCss").disabled=true}catch(e){}</script>
+<style>/* ===== 🎮 SPELLETJES ===== */
+.gmodal{width:min(540px,100%)}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{border:1px solid var(--line);background:#fffaf6;border-radius:18px;padding:16px 10px;cursor:pointer;text-align:center;transition:.18s;color:var(--ink);font:inherit}
+.gcard:hover{background:var(--blue2);transform:translateY(-2px);border-color:var(--line)}
+.gcard .ge{font-size:38px;line-height:1.1}.gcard strong{display:block;margin-top:6px;font-size:14px}.gcard small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.gcard em{display:block;font-style:normal;color:#1c7a45;font-size:11px;font-weight:650;margin-top:6px;min-height:14px}
+.garea{margin-top:12px}.gstat{display:flex;justify-content:space-between;gap:10px;font-weight:650;font-size:14px;margin-bottom:10px;color:#5a4a45}
+.gmsg{min-height:24px;text-align:center;font-weight:650;margin:12px 0 4px;color:var(--ink)}
+.gctl{display:flex;justify-content:center;gap:9px;margin-top:8px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mcard{aspect-ratio:1;border:0;border-radius:14px;background:linear-gradient(145deg,var(--blue),#16406f);color:#ffffff88;font-size:clamp(22px,7vw,34px);cursor:pointer;transition:transform .15s,background .15s;display:grid;place-items:center;padding:0}
+.mcard:hover{transform:scale(1.04)}.mcard.up{background:#fff;border:2px solid #efe0da;color:inherit}.mcard.ok{background:#e6f6ec;border-color:#9bd3b0;cursor:default}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto}
+.tcell{aspect-ratio:1;font-size:clamp(32px,10vw,50px);border:2px solid #efe0da;background:#fff;border-radius:16px;cursor:pointer;display:grid;place-items:center;padding:0}
+.tcell:hover{background:var(--blue2)}.tcell.win{background:#e6f6ec;border-color:#9bd3b0}
+.gcanvas{display:block;margin:0 auto;max-width:100%;height:auto;border-radius:14px;border:2px solid #efe0da;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin-top:12px}
+.dp{border:0;border-radius:14px;background:var(--blue2);color:var(--blue);font-size:22px;cursor:pointer;touch-action:manipulation;padding:0}.dp:active{background:var(--blue2)}
+.dp.u{grid-column:2;grid-row:1}.dp.l{grid-column:1;grid-row:2}.dp.d{grid-column:2;grid-row:2}.dp.r{grid-column:3;grid-row:2}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:0 auto}
+.hole{aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(circle at 50% 62%,#2d1f19 0,#5a4036 62%,#8a6a58 100%);font-size:clamp(30px,10vw,48px);cursor:pointer;display:grid;place-items:center;overflow:hidden;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hole span{display:block;transform:translateY(120%);transition:transform .12s}.hole.up span{transform:translateY(0)}
+.hole.hit{box-shadow:0 0 0 4px #5ee08a}.hole.bad{box-shadow:0 0 0 4px #ff6b6b}
 </style></head>
 <body><noscript><h1>ChatieChat</h1><p>ChatieChat is een gratis Nederlandstalige chat-app. Chat privé met vrienden, maak groepen, deel foto's en bestanden en praat met de AI-assistent Chatie. Schakel JavaScript in om te chatten.</p></noscript><div class="app">
 <div class="top"><span class="bear" id="logo">🐻</span> ChatieChat<span class="dot" id="dot"></span></div>
@@ -142,6 +169,7 @@ body{background:radial-gradient(circle at 10% 8%,#fde3df 0,transparent 36%),radi
   <button class="nav" id="codeBtn"><span>▦</span><label>Vriendencode</label></button>
   <button class="nav" id="blocksBtn"><span>⊘</span><label>Blokkeerlijst</label></button>
   <button class="nav" id="reportBtn"><span>⚑</span><label>Probleem melden</label></button>
+  <button class="nav" id="gamesBtn" title="Spelletjes"><span>🎮</span><label>Spelletjes</label></button>
   <div class="sidefoot">ChatieChat</div>
 </aside>
 <aside class="fbar"><div class="paneltitle">Gesprekken</div><div class="req" id="reqBanner" hidden></div><div class="fscroll"><div id="friendList"></div><div id="convList"></div></div></aside>
@@ -158,6 +186,8 @@ body{background:radial-gradient(circle at 10% 8%,#fde3df 0,transparent 36%),radi
 <div class="overlay" id="ov2"><div class="modal"><button type="button" class="x" id="close2" aria-label="Sluiten">✕</button><h2 id="m2Title"></h2><div id="m2Body"></div></div></div>
 
 <div class="overlay" id="ov3"><div class="modal"><button type="button" class="x" id="close3" aria-label="Sluiten">✕</button><h2 id="m3Title"></h2><div id="m3Body"></div></div></div>
+
+<div class="overlay" id="ovg"><div class="modal gmodal"><button type="button" class="x" id="closeG" aria-label="Sluiten">✕</button><h2 id="gTitle">🎮 Spelletjes</h2><div id="gBody"></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <div id="siteBar" hidden></div>
@@ -534,7 +564,7 @@ $('blockBtn').onclick=()=>{if(sel&&!sel.group&&!sel.bot)openPerson(sel.id)};
 $('chatTitle').onclick=()=>{if(!sel||sel.bot)return;if(sel.group)openM2('group');else openPerson(sel.id)};
 
 
-// ---------- Verborgen testpaneel (15x op het groene bolletje) ----------
+// ---------- Verborgen adminpaneel (15x op het groene bolletje) ----------
 // LET OP: dit is een gemaksslot, GEEN beveiliging. Alles in de browsercode is zichtbaar voor wie de pagina bekijkt.
 // Het paneel doet daarom niets wat je account niet al mag (alleen diagnose); echte beheeracties horen in het Supabase-dashboard.
 const ADMIN_HASH='5b6b89be1b4f953d62a48d3883598ff0541e0e4e526360a08b2e4a56602d3b15';
@@ -560,7 +590,7 @@ const sha256=async t=>{
 $('dot').onclick=()=>{taps++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,4000);if(taps>=15){taps=0;adminLogin()}};
 $('close3').onclick=()=>$('ov3').style.display='none';
 function adminLogin(){
-  $('m3Title').textContent='Testpaneel';const bd=$('m3Body');bd.textContent='';$('ov3').style.display='grid';
+  $('m3Title').textContent='Adminpaneel';const bd=$('m3Body');bd.textContent='';$('ov3').style.display='grid';
   const f=el('form');f.noValidate=true;const lab=el('label','field','Wachtwoord');const inp=el('input');inp.type='password';inp.autocomplete='off';lab.append(inp);
   const msg=el('div','msgbox');msg.hidden=true;const go=el('button','btn primary','Openen');go.type='submit';go.style.marginTop='12px';f.append(lab,go,msg);bd.append(f);inp.focus();
   f.onsubmit=async e=>{
@@ -746,11 +776,19 @@ async function showUser(c,u){
 function renderAdmin(tab){
   tab=tab||'status';const bd=$('m3Body');bd.textContent='';
   const tabs=el('div','tabs'),c=el('div');
-  [['status','Status'],['reports','Meldingen'],['pairs','Gesprekken'],['maint','Onderhoud'],['users','Gebruikers'],['diag','Diagnose']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderAdmin(k);tabs.append(b)});
+  [['status','Status'],['reports','Meldingen'],['pairs','Gesprekken'],['maint','Onderhoud'],['users','Gebruikers'],['diag','Diagnose'],['theme','Thema']].forEach(([k,l])=>{const b=el('button','btn sm '+(k===tab?'primary':'secondary'),l);b.type='button';b.onclick=()=>renderAdmin(k);tabs.append(b)});
   bd.append(tabs,c);
   if(!me){c.append(el('p',null,'Log eerst in om het paneel te gebruiken.'));return}
-  ({status:renderStatus,reports:renderReports,pairs:renderPairs,maint:renderMaint,users:renderUsers,diag:renderDiag})[tab](tab==='diag'?c:c);
+  ({status:renderStatus,reports:renderReports,pairs:renderPairs,maint:renderMaint,users:renderUsers,diag:renderDiag,theme:renderTheme})[tab](tab==='diag'?c:c);
 }
+function renderTheme(c){
+  const X=window.__xmas,on=()=>!!(X&&X.isOn());
+  const sw=el('button','sw'+(on()?' on':''));sw.type='button';sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(on()));
+  sw.onclick=()=>{if(!X)return;const v=!on();X.set(v);sw.classList.toggle('on',v);sw.setAttribute('aria-checked',String(v));flash(v?'Kerstmodus staat aan.':'Kerstmodus staat uit.','ok')};
+  c.append(el('div','sec','THEMA'),sRow('🎄 Kerstmodus','Kerstkleuren, sneeuw, lichtjes en kerstlogo\u2019s',sw),
+    el('p','muted','Deze keuze wordt bewaard in deze browser (op dit toestel). Gebruikers die de pagina openen, krijgen de standaardstand van de pagina.'));
+}
+
 
 
 // ---------- Nieuw gesprek (met iedereen, tenzij geblokkeerd) ----------
@@ -938,26 +976,217 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>flash(b.datase
   await showState(data.session);
 })();
 </script><script>
-// 🎄 Kerstthema: sneeuw + kerstlogo's (enkel decoratie, geen invloed op de app)
+// 🎄 Kerstmodus: sneeuw + kerstlogo's. Aan/uit via het adminpaneel (tab Thema).
 (function(){
-  try{
-    var l=document.getElementById('logo');if(l)l.textContent='🎅';
-    var al=document.querySelector('.authcard .logo');if(al)al.textContent='🎄';
+  const KEY='cc_xmas',DEF=window.XMAS_DEFAULT!==false;
+  const isOn=()=>{try{const v=localStorage.getItem(KEY);return v===null?DEF:v==='1'}catch(e){return DEF}};
+  let snow=null;
+  function build(){
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    var s=document.createElement('div');s.id='snow';s.setAttribute('aria-hidden','true');
-    var n=innerWidth<680?18:38;
-    for(var i=0;i<n;i++){
-      var f=document.createElement('i');f.textContent=Math.random()<.7?'❄':'•';
-      f.style.left=(Math.random()*100)+'vw';
-      f.style.fontSize=(8+Math.random()*14)+'px';
+    snow=document.createElement('div');snow.id='snow';snow.setAttribute('aria-hidden','true');
+    const n=innerWidth<680?18:38;
+    for(let i=0;i<n;i++){
+      const f=document.createElement('i');f.textContent=Math.random()<.7?'❄':'•';
+      f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(8+Math.random()*14)+'px';
       f.style.opacity=(.5+Math.random()*.5).toFixed(2);
-      f.style.animationDuration=(8+Math.random()*10)+'s';
-      f.style.animationDelay=(-Math.random()*16)+'s';
-      f.style.setProperty('--dx',((Math.random()*80)-40)+'px');
-      s.appendChild(f);
+      f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*16)+'s';
+      f.style.setProperty('--dx',((Math.random()*80)-40)+'px');snow.appendChild(f);
     }
-    document.body.appendChild(s);
-  }catch(e){}
+    document.body.appendChild(snow);
+  }
+  function apply(on){
+    const css=document.getElementById('xmasCss');if(css)css.disabled=!on;
+    const l=document.getElementById('logo');if(l)l.textContent=on?'🎅':'🐻';
+    const al=document.querySelector('.authcard .logo');if(al)al.textContent=on?'🎄':'🐻';
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?'#165b33':'#2878d0';
+    if(snow)snow.style.display=on?'':'none';
+  }
+  window.__xmas={isOn:isOn,set:function(v){try{localStorage.setItem(KEY,v?'1':'0')}catch(e){}apply(!!v)}};
+  try{build();apply(isOn())}catch(e){}
+})();
+</script>
+<script>
+// 🎮 Spelletjes (los van de chat-logica)
+(function(){
+  const $=id=>document.getElementById(id);
+  const ov=$('ovg'),body=$('gBody'),title=$('gTitle');
+  if(!ov||!body||!$('gamesBtn'))return;
+  const E=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+  const Btn=(txt,cls,fn)=>{const b=E('button','btn '+cls,txt);b.type='button';b.onclick=fn;return b};
+  let cleanups=[];
+  const clean=()=>{cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[]};
+  const later=(fn,ms)=>{const id=setTimeout(fn,ms);cleanups.push(()=>clearTimeout(id));return id};
+  const hs={get(k){try{return +localStorage.getItem('cc_hs_'+k)||0}catch(e){return 0}},set(k,v){try{localStorage.setItem('cc_hs_'+k,v)}catch(e){}}};
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  const rnd=n=>Math.random()*n|0;
+
+  /* ---------- 1. Kerstmemory ---------- */
+  function memory(a){
+    const em=['🎄','🎅','⛄','🎁','🔔','🦌','⭐','🍪'];
+    const info=E('div','gstat'),sm=E('span',null,'Zetten: 0'),sb=E('span',null,'Beste: '+(hs.get('mem')||'–'));info.append(sm,sb);
+    const grid=E('div','mgrid'),msg=E('div','gmsg'),ctl=E('div','gctl');
+    ctl.append(Btn('Opnieuw','secondary sm',build));a.append(info,grid,msg,ctl);
+    let first=null,lock=false,moves=0,found=0;
+    function build(){
+      grid.textContent='';moves=0;found=0;first=null;lock=false;sm.textContent='Zetten: 0';msg.textContent='Vind alle 8 paren!';
+      shuffle([...em,...em]).forEach(sym=>{const c=E('button','mcard','❄');c.type='button';c.dataset.s=sym;c.onclick=()=>flip(c);grid.append(c)});
+    }
+    function flip(c){
+      if(lock||c.classList.contains('up')||c.classList.contains('ok'))return;
+      c.classList.add('up');c.textContent=c.dataset.s;
+      if(!first){first=c;return}
+      moves++;sm.textContent='Zetten: '+moves;const f=first;first=null;
+      if(f.dataset.s===c.dataset.s){f.classList.add('ok');c.classList.add('ok');if(++found===em.length)win()}
+      else{lock=true;later(()=>{[f,c].forEach(x=>{x.classList.remove('up');x.textContent='❄'});lock=false},800)}
+    }
+    function win(){
+      const b=hs.get('mem');let t='🎉 Gelukt in '+moves+' zetten!';
+      if(!b||moves<b){hs.set('mem',moves);sb.textContent='Beste: '+moves;t+=' Nieuw record!'}
+      msg.textContent=t;
+    }
+    build();
+  }
+
+  /* ---------- 2. Boter-kaas-en-eieren ---------- */
+  function ttt(a){
+    const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],P='🎅',C='⛄';
+    let b,over,busy,sc={w:0,l:0,d:0};
+    const info=E('div','gstat'),st=E('span'),tip=E('span',null,'Jij 🎅 · Computer ⛄');info.append(st,tip);
+    const grid=E('div','tgrid'),msg=E('div','gmsg'),ctl=E('div','gctl');
+    const cells=[...Array(9)].map((_,i)=>{const c=E('button','tcell');c.type='button';c.onclick=()=>click(i);grid.append(c);return c});
+    ctl.append(Btn('Nieuw spel','secondary sm',reset));a.append(info,grid,msg,ctl);
+    const upd=()=>st.textContent='Gewonnen '+sc.w+' · Gelijk '+sc.d+' · Verloren '+sc.l;
+    const winner=bd=>{for(const l of W){const[x,y,z]=l;if(bd[x]&&bd[x]===bd[y]&&bd[x]===bd[z])return{p:bd[x],l}}return null};
+    function reset(){b=Array(9).fill('');over=false;busy=false;msg.textContent='Jij begint!';cells.forEach(c=>{c.textContent='';c.classList.remove('win')});upd()}
+    function end(){
+      const w=winner(b);
+      if(w){over=true;w.l.forEach(i=>cells[i].classList.add('win'));if(w.p===P){sc.w++;msg.textContent='🎉 Jij wint!'}else{sc.l++;msg.textContent='⛄ De computer wint!'}upd();return true}
+      if(b.every(Boolean)){over=true;sc.d++;msg.textContent='🤝 Gelijkspel!';upd();return true}
+      return false;
+    }
+    const put=(i,s)=>{b[i]=s;cells[i].textContent=s};
+    function ai(){
+      const free=b.map((v,i)=>v?-1:i).filter(i=>i>=0);
+      const tryWin=s=>{for(const i of free){b[i]=s;const w=winner(b);b[i]='';if(w)return i}return -1};
+      let m=tryWin(C);
+      if(m<0&&Math.random()<.85)m=tryWin(P);
+      if(m<0&&!b[4]&&Math.random()<.8)m=4;
+      if(m<0){const cor=free.filter(i=>[0,2,6,8].includes(i));const pool=(cor.length&&Math.random()<.6)?cor:free;m=pool[rnd(pool.length)]}
+      return m;
+    }
+    function click(i){
+      if(over||busy||b[i])return;
+      put(i,P);if(end())return;
+      busy=true;msg.textContent='⛄ denkt na…';
+      later(()=>{put(ai(),C);busy=false;if(!end())msg.textContent='Jouw beurt!'},450);
+    }
+    reset();
+  }
+
+  /* ---------- 3. Slangenspel ---------- */
+  function snake(a){
+    const N=15,S=20,cv=E('canvas','gcanvas');cv.width=cv.height=N*S;const ctx=cv.getContext('2d');
+    const info=E('div','gstat'),ss=E('span','','Cadeautjes: 0'),sb=E('span',null,'Beste: '+(hs.get('snk')||0));info.append(ss,sb);
+    const msg=E('div','gmsg'),ctl=E('div','gctl'),pad=E('div','dpad');
+    ctl.append(Btn('Opnieuw','secondary sm',reset));
+    const dirs={u:[0,-1],l:[-1,0],d:[0,1],r:[1,0]},sym={u:'▲',l:'◀',d:'▼',r:'▶'};
+    Object.keys(dirs).forEach(k=>{const b=E('button','dp '+k,sym[k]);b.type='button';b.onpointerdown=e=>{e.preventDefault();setDir(...dirs[k])};pad.append(b)});
+    a.append(info,cv,msg,pad,ctl);
+    let sn,dir,nd,food,score,tm,run,dead;
+    cleanups.push(()=>clearTimeout(tm));
+    function place(){do{food={x:rnd(N),y:rnd(N)}}while(sn.some(s=>s.x===food.x&&s.y===food.y))}
+    function reset(){clearTimeout(tm);sn=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];dir=nd={x:1,y:0};score=0;dead=false;run=false;ss.textContent='Cadeautjes: 0';msg.textContent='Druk op een pijltje om te starten';place();draw()}
+    function draw(){
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){ctx.fillStyle=(x+y)%2?'#f6ebdf':'#fbf3ea';ctx.fillRect(x*S,y*S,S,S)}
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=(S-4)+'px serif';ctx.fillStyle='#000';ctx.fillText('🎁',food.x*S+S/2,food.y*S+S/2+1);
+      sn.forEach((s,i)=>{ctx.fillStyle=i===0?'#c0262d':(i%2?'#1c7a45':'#2f9a5c');ctx.beginPath();ctx.roundRect?ctx.roundRect(s.x*S+1,s.y*S+1,S-2,S-2,5):ctx.rect(s.x*S+1,s.y*S+1,S-2,S-2);ctx.fill()});
+    }
+    function setDir(dx,dy){
+      if(dead)return;
+      if(dx+dir.x===0&&dy+dir.y===0)return;
+      nd={x:dx,y:dy};if(!run){run=true;msg.textContent='';loop()}
+    }
+    function loop(){step();if(!dead)tm=setTimeout(loop,Math.max(70,140-score*3))}
+    function step(){
+      dir=nd;const h={x:sn[0].x+dir.x,y:sn[0].y+dir.y},eat=h.x===food.x&&h.y===food.y;
+      const body=eat?sn:sn.slice(0,-1);
+      if(h.x<0||h.y<0||h.x>=N||h.y>=N||body.some(s=>s.x===h.x&&s.y===h.y)){die();return}
+      sn.unshift(h);
+      if(eat){score++;ss.textContent='Cadeautjes: '+score;place()}else sn.pop();
+      draw();
+    }
+    function die(){
+      dead=true;run=false;let t='💥 Botsing! Score: '+score;
+      if(score>hs.get('snk')){hs.set('snk',score);sb.textContent='Beste: '+score;if(score>0)t+=' · Nieuw record!'}
+      msg.textContent=t;
+    }
+    const km={ArrowUp:'u',ArrowLeft:'l',ArrowDown:'d',ArrowRight:'r',w:'u',a:'l',s:'d',d:'r',W:'u',A:'l',S:'d',D:'r'};
+    const kh=e=>{if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=km[e.key];if(k){e.preventDefault();setDir(...dirs[k])}};
+    document.addEventListener('keydown',kh);cleanups.push(()=>document.removeEventListener('keydown',kh));
+    let sx=0,sy=0;
+    cv.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};
+    cv.onpointerup=e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);else setDir(0,dy>0?1:-1)};
+    reset();
+  }
+
+  /* ---------- 4. Tik de Kerstman ---------- */
+  function whack(a){
+    const info=E('div','gstat'),ss=E('span',null,'Score: 0'),stm=E('span',null,'⏱ 30'),sb=E('span',null,'Beste: '+(hs.get('whk')||0));info.append(ss,stm,sb);
+    const grid=E('div','hgrid'),msg=E('div','gmsg','Tik 🎅 (+1) en vermijd de Grinch 🤢 (−2)!'),ctl=E('div','gctl');
+    const go=Btn('Start','primary sm',start);ctl.append(go);
+    const holes=[...Array(9)].map((_,i)=>{const h=E('button','hole'),sp=E('span');h.type='button';h.append(sp);h.onpointerdown=e=>{e.preventDefault();hit(i)};grid.append(h);return{h,sp}});
+    a.append(info,grid,msg,ctl);
+    let score=0,left=30,cur=null,last=-1,run=false,tickId,timerId;
+    cleanups.push(()=>{clearTimeout(tickId);clearInterval(timerId)});
+    function hide(){if(cur){holes[cur.i].h.classList.remove('up');cur=null}}
+    function tick(){
+      hide();if(!run)return;
+      let i;do{i=rnd(9)}while(i===last);last=i;
+      const t=Math.random()<.8?'s':'g';cur={i,t,hit:false};holes[i].sp.textContent=t==='g'?'🤢':'🎅';holes[i].h.classList.add('up');
+      tickId=setTimeout(tick,420+Math.random()*(300+left*8));
+    }
+    function flash(i,c){const h=holes[i].h;h.classList.add(c);later(()=>h.classList.remove(c),220)}
+    function hit(i){
+      if(!run||!cur||cur.i!==i||cur.hit)return;
+      cur.hit=true;const t=cur.t;score=Math.max(0,score+(t==='s'?1:-2));ss.textContent='Score: '+score;flash(i,t==='s'?'hit':'bad');
+      holes[i].h.classList.remove('up');
+    }
+    function start(){
+      score=0;left=30;run=true;last=-1;ss.textContent='Score: 0';stm.textContent='⏱ 30';msg.textContent='Go!';go.disabled=true;
+      timerId=setInterval(()=>{left--;stm.textContent='⏱ '+left;if(left<=0)end()},1000);tick();
+    }
+    function end(){
+      run=false;clearInterval(timerId);clearTimeout(tickId);hide();go.disabled=false;go.textContent='Opnieuw';
+      let t='⏰ Tijd om! Score: '+score;
+      if(score>hs.get('whk')){hs.set('whk',score);sb.textContent='Beste: '+score;if(score>0)t+=' · Nieuw record!'}
+      msg.textContent=t;
+    }
+  }
+
+  /* ---------- Menu ---------- */
+  const games=[
+    {e:'🃏',n:'Kerstmemory',d:'Vind alle paren',f:memory,b:()=>hs.get('mem')?'Beste: '+hs.get('mem')+' zetten':''},
+    {e:'⛄',n:'Boter-kaas-en-eieren',d:'Versla de sneeuwman',f:ttt,b:()=>''},
+    {e:'🐍',n:'Slangenspel',d:'Verzamel cadeautjes',f:snake,b:()=>hs.get('snk')?'Beste: '+hs.get('snk'):''},
+    {e:'🎅',n:'Tik de Kerstman',d:'30 seconden, mijd de Grinch',f:whack,b:()=>hs.get('whk')?'Beste: '+hs.get('whk'):''}
+  ];
+  function menu(){
+    clean();title.textContent='🎮 Spelletjes';body.textContent='';
+    body.append(E('p',null,'Even pauze van het chatten? Kies een spelletje!'));
+    const g=E('div','ggrid');
+    games.forEach(x=>{const c=E('button','gcard');c.type='button';c.append(E('div','ge',x.e),E('strong',null,x.n),E('small',null,x.d),E('em',null,x.b()));c.onclick=()=>play(x);g.append(c)});
+    body.append(g);
+  }
+  function play(x){
+    clean();title.textContent=x.e+' '+x.n;body.textContent='';
+    body.append(Btn('← Terug','secondary sm',menu));
+    const area=E('div','garea');body.append(area);x.f(area);
+  }
+  const open=()=>{ov.style.display='grid';menu()};
+  const close=()=>{clean();ov.style.display='none';body.textContent=''};
+  $('gamesBtn').onclick=open;$('closeG').onclick=close;
+  ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.style.display==='grid')close()});
 })();
 </script>
 </body></html>
