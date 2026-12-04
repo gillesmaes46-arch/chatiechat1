@@ -118,6 +118,74 @@ body{background:radial-gradient(circle at 10% 8%,#fde3df 0,transparent 36%),radi
 @keyframes xfall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#snow{display:none}.top::after{animation:none}}
 </style>
+
+<style id="seasonalCss">
+/* Seizoenspaletten voor ChatieChat */
+body[data-theme="halloween"]{--blue:#e87520;--blue2:#fff0df;--ink:#292033;--muted:#82758b;--line:#e9dff0;background:radial-gradient(circle at 12% 8%,#f8dfc7 0,transparent 36%),radial-gradient(circle at 90% 92%,#e8dafa 0,transparent 34%),#f8f4fb}
+body[data-theme="halloween"] .top{background:linear-gradient(90deg,#32164f,#5b287c 55%,#32164f);color:#fff}
+body[data-theme="halloween"] .bear{background:#ffffff24}
+body[data-theme="halloween"] .side,body[data-theme="halloween"] .fbar{background:linear-gradient(180deg,#fffaf4,#f6effb)}
+body[data-theme="halloween"] .avatar,body[data-theme="halloween"] .fav{background:linear-gradient(145deg,#f49a35,#a94b16)}
+body[data-theme="halloween"] .nav:hover,body[data-theme="halloween"] .nav.active,body[data-theme="halloween"] .fitem:hover,body[data-theme="halloween"] .fitem.active{background:#fff0df;color:#a94b16}
+body[data-theme="halloween"] .nav.active,body[data-theme="halloween"] .fitem.active{box-shadow:inset 3px 0 #e87520}
+body[data-theme="halloween"] .chathead h1{color:#5b287c}
+body[data-theme="halloween"] .messages{background:linear-gradient(#fffdf9,#f7f0fb)}
+body[data-theme="halloween"] .msg{background:linear-gradient(135deg,#e87520,#a94b16)}
+body[data-theme="halloween"] .send,body[data-theme="halloween"] .primary{background:linear-gradient(145deg,#f18b2d,#b95718);color:#fff}
+body[data-theme="halloween"] .sw.on{background:#5b287c}
+body[data-theme="summer"]{--blue:#0797a8;--blue2:#e1f8fb;--ink:#18343b;--muted:#69858b;--line:#d9ecee;background:radial-gradient(circle at 10% 8%,#fff0bd 0,transparent 36%),radial-gradient(circle at 92% 92%,#c9f1ed 0,transparent 34%),#f3fbfa}
+body[data-theme="summer"] .top{background:linear-gradient(90deg,#087d91,#10aeb2 55%,#087d91);color:#fff}
+body[data-theme="summer"] .bear{background:#ffffff30}
+body[data-theme="summer"] .side,body[data-theme="summer"] .fbar{background:linear-gradient(180deg,#f7fffc,#eaf8f6)}
+body[data-theme="summer"] .avatar,body[data-theme="summer"] .fav{background:linear-gradient(145deg,#20c5bb,#087d91)}
+body[data-theme="summer"] .nav:hover,body[data-theme="summer"] .nav.active,body[data-theme="summer"] .fitem:hover,body[data-theme="summer"] .fitem.active{background:#e1f8fb;color:#087d91}
+body[data-theme="summer"] .nav.active,body[data-theme="summer"] .fitem.active{box-shadow:inset 3px 0 #0797a8}
+body[data-theme="summer"] .chathead h1{color:#087d91}
+body[data-theme="summer"] .messages{background:linear-gradient(#fbfffd,#effaf8)}
+body[data-theme="summer"] .msg{background:linear-gradient(135deg,#10aeb2,#087d91)}
+body[data-theme="summer"] .send,body[data-theme="summer"] .primary{background:linear-gradient(145deg,#12b8b2,#087d91);color:#fff}
+body[data-theme="summer"] .sw.on{background:#10aeb2}
+body[data-theme="newyear"]{--blue:#c69a35;--blue2:#f8f0d9;--ink:#e9e9f4;--muted:#a9abc4;--line:#353653;background:radial-gradient(circle at 12% 8%,#28294b 0,transparent 38%),radial-gradient(circle at 90% 92%,#302347 0,transparent 36%),#111329}
+body[data-theme="newyear"] .app{background:#1b1c38;border-color:#393958;box-shadow:0 28px 90px #07071399}
+body[data-theme="newyear"] .top{background:linear-gradient(90deg,#111329,#292448 55%,#111329);color:#ffe5a0}
+body[data-theme="newyear"] .bear{background:#ffffff18}
+body[data-theme="newyear"] .side,body[data-theme="newyear"] .fbar{background:#20213e;border-color:#393958}
+body[data-theme="newyear"] .avatar,body[data-theme="newyear"] .fav{background:linear-gradient(145deg,#d9b45c,#8b6723)}
+body[data-theme="newyear"] .nav{color:#c3c4d9}
+body[data-theme="newyear"] .nav:hover,body[data-theme="newyear"] .nav.active,body[data-theme="newyear"] .fitem:hover,body[data-theme="newyear"] .fitem.active{background:#343452;color:#ffe5a0}
+body[data-theme="newyear"] .nav.active,body[data-theme="newyear"] .fitem.active{box-shadow:inset 3px 0 #d9b45c}
+body[data-theme="newyear"] .chathead,body[data-theme="newyear"] .messages{background:#191a34}
+body[data-theme="newyear"] .chathead{border-color:#393958}
+body[data-theme="newyear"] .chathead h1,body[data-theme="newyear"] .empty h2{color:#ffe5a0}
+body[data-theme="newyear"] .empty,body[data-theme="newyear"] .muted,body[data-theme="newyear"] .fempty{color:#a9abc4}
+body[data-theme="newyear"] .empty .bubble{background:#343452}
+body[data-theme="newyear"] .msg{background:linear-gradient(135deg,#c69a35,#85651f);color:#17172a}
+body[data-theme="newyear"] .msg.theirs{background:#292a49;color:#f0effa;border-color:#454665}
+body[data-theme="newyear"] .composer{background:#1b1c38;border-color:#393958}
+body[data-theme="newyear"] .composer input,body[data-theme="newyear"] .field input,body[data-theme="newyear"] .field textarea,body[data-theme="newyear"] .sel{background:#252644;color:#f0effa;border-color:#454665}
+body[data-theme="newyear"] .send,body[data-theme="newyear"] .primary{background:linear-gradient(145deg,#d9b45c,#987326);color:#17172a}
+body[data-theme="newyear"] .sw.on{background:#c69a35}
+body[data-theme="newyear"] .modal,body[data-theme="newyear"] .authcard{background:#20213e;color:#f0effa;border-color:#454665}
+body[data-theme="newyear"] .modal p,body[data-theme="newyear"] .authcard>p{color:#a9abc4}
+body[data-theme="newyear"] .authwrap{background:#191a34}
+body[data-theme="easter"]{--blue:#6caa70;--blue2:#eaf6e7;--ink:#293b31;--muted:#788b7d;--line:#e0ebdc;background:radial-gradient(circle at 10% 8%,#fbe4ef 0,transparent 36%),radial-gradient(circle at 92% 92%,#dff2d9 0,transparent 34%),#fbf8f1}
+body[data-theme="easter"] .top{background:linear-gradient(90deg,#4b8958,#82b879 55%,#4b8958);color:#fff}
+body[data-theme="easter"] .bear{background:#ffffff30}
+body[data-theme="easter"] .side,body[data-theme="easter"] .fbar{background:linear-gradient(180deg,#fffafc,#f0f8ed)}
+body[data-theme="easter"] .avatar,body[data-theme="easter"] .fav{background:linear-gradient(145deg,#e7a9c5,#75ad78)}
+body[data-theme="easter"] .nav:hover,body[data-theme="easter"] .nav.active,body[data-theme="easter"] .fitem:hover,body[data-theme="easter"] .fitem.active{background:#eaf6e7;color:#4b8958}
+body[data-theme="easter"] .nav.active,body[data-theme="easter"] .fitem.active{box-shadow:inset 3px 0 #6caa70}
+body[data-theme="easter"] .chathead h1{color:#4b8958}
+body[data-theme="easter"] .messages{background:linear-gradient(#fffdfd,#f3f8ef)}
+body[data-theme="easter"] .msg{background:linear-gradient(135deg,#83b97d,#4b8958)}
+body[data-theme="easter"] .send,body[data-theme="easter"] .primary{background:linear-gradient(145deg,#83b97d,#4b8958);color:#fff}
+body[data-theme="easter"] .sw.on{background:#6caa70}
+#seasonalDecor{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#seasonalDecor i{position:absolute;top:-35px;font-style:normal;opacity:.72;animation:seasonFall linear infinite;filter:drop-shadow(0 1px 2px #0002)}
+@keyframes seasonFall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#seasonalDecor{display:none}}
+</style>
+
 <script>window.XMAS_DEFAULT=true;try{var _v=localStorage.getItem("cc_xmas");if(_v===null?!window.XMAS_DEFAULT:_v==="0")document.getElementById("xmasCss").disabled=true}catch(e){}</script>
 <style>/* ===== 🎮 SPELLETJES ===== */
 .gmodal{width:min(540px,100%)}
@@ -782,13 +850,17 @@ function renderAdmin(tab){
   ({status:renderStatus,reports:renderReports,pairs:renderPairs,maint:renderMaint,users:renderUsers,diag:renderDiag,theme:renderTheme})[tab](tab==='diag'?c:c);
 }
 function renderTheme(c){
-  const X=window.__xmas,on=()=>!!(X&&X.isOn());
-  const sw=el('button','sw'+(on()?' on':''));sw.type='button';sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(on()));
-  sw.onclick=()=>{if(!X)return;const v=!on();X.set(v);sw.classList.toggle('on',v);sw.setAttribute('aria-checked',String(v));flash(v?'Kerstmodus staat aan.':'Kerstmodus staat uit.','ok')};
-  c.append(el('div','sec','THEMA'),sRow('🎄 Kerstmodus','Kerstkleuren, sneeuw, lichtjes en kerstlogo\u2019s',sw),
-    el('p','muted','Deze keuze wordt bewaard in deze browser (op dit toestel). Gebruikers die de pagina openen, krijgen de standaardstand van de pagina.'));
+  const X=window.__xmas,current=()=>X?X.get():'christmas';
+  const themes=[['christmas','🎄','Kerst','Rood, groen, lichtjes en sneeuw'],['halloween','🎃','Halloween','Pompoenoranje en mysterieus paars'],['summer','☀️','Zomer','Fris turquoise en zonnig geel'],['newyear','🎆','Nieuwjaar','Donkerblauw met gouden accenten'],['easter','🐣','Pasen','Zachte lentekleuren en pastel'],['classic','🐻','Klassiek','Het vertrouwde blauwe ChatieChat']];
+  c.append(el('div','sec','KIES JE THEMA'));
+  const grid=el('div','ggrid');
+  themes.forEach(([id,emoji,name,desc])=>{
+    const b=el('button','gcard');b.type='button';b.style.border=current()===id?'2px solid var(--blue)':'1px solid var(--line)';b.setAttribute('aria-pressed',String(current()===id));
+    b.append(el('div','ge',emoji),el('strong',null,name),el('small',null,desc));if(current()===id)b.append(el('em',null,'✓ Actief'));
+    b.onclick=()=>{if(!X)return;X.set(id);renderTheme(c);flash(name+'thema staat aan.','ok')};grid.append(b);
+  });
+  c.append(grid,el('p','muted','Je keuze wordt bewaard in deze browser op dit toestel. Andere bezoekers kunnen hun eigen thema kiezen.'));
 }
-
 
 
 // ---------- Nieuw gesprek (met iedereen, tenzij geblokkeerd) ----------
@@ -976,33 +1048,21 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>flash(b.datase
   await showState(data.session);
 })();
 </script><script>
-// 🎄 Kerstmodus: sneeuw + kerstlogo's. Aan/uit via het adminpaneel (tab Thema).
+// 🎨 Seizoensthema's voor ChatieChat.
 (function(){
-  const KEY='cc_xmas',DEF=window.XMAS_DEFAULT!==false;
-  const isOn=()=>{try{const v=localStorage.getItem(KEY);return v===null?DEF:v==='1'}catch(e){return DEF}};
-  let snow=null;
-  function build(){
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    snow=document.createElement('div');snow.id='snow';snow.setAttribute('aria-hidden','true');
-    const n=innerWidth<680?18:38;
-    for(let i=0;i<n;i++){
-      const f=document.createElement('i');f.textContent=Math.random()<.7?'❄':'•';
-      f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(8+Math.random()*14)+'px';
-      f.style.opacity=(.5+Math.random()*.5).toFixed(2);
-      f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*16)+'s';
-      f.style.setProperty('--dx',((Math.random()*80)-40)+'px');snow.appendChild(f);
-    }
-    document.body.appendChild(snow);
+  const KEY='cc_theme';
+  const THEMES={christmas:{logo:'🎅',auth:'🎄',color:'#165b33',items:['❄','❄','✨','🎄']},halloween:{logo:'🎃',auth:'👻',color:'#5b287c',items:['🎃','🦇','✨','🕸️']},summer:{logo:'☀️',auth:'🌴',color:'#087d91',items:['☀️','🌴','🌺','🐚']},newyear:{logo:'🎆',auth:'🥂',color:'#191a34',items:['✨','🎆','⭐','🎉']},easter:{logo:'🐣',auth:'🐰',color:'#4b8958',items:['🌸','🐣','🌷','🥚']},classic:{logo:'🐻',auth:'🐻',color:'#2878d0',items:[]}};
+  let decor=null;
+  function get(){try{const v=localStorage.getItem(KEY);return THEMES[v]?v:'christmas'}catch(e){return 'christmas'}}
+  function makeDecor(theme){
+    if(decor){decor.remove();decor=null}const items=THEMES[theme].items;if(!items.length||window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    decor=document.createElement('div');decor.id='seasonalDecor';decor.setAttribute('aria-hidden','true');const n=innerWidth<680?12:24;
+    for(let i=0;i<n;i++){const p=document.createElement('i');p.textContent=items[i%items.length];p.style.left=(Math.random()*100)+'vw';p.style.fontSize=(11+Math.random()*13)+'px';p.style.animationDuration=(9+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.setProperty('--dx',((Math.random()*90)-45)+'px');decor.appendChild(p)}document.body.appendChild(decor);
   }
-  function apply(on){
-    const css=document.getElementById('xmasCss');if(css)css.disabled=!on;
-    const l=document.getElementById('logo');if(l)l.textContent=on?'🎅':'🐻';
-    const al=document.querySelector('.authcard .logo');if(al)al.textContent=on?'🎄':'🐻';
-    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?'#165b33':'#2878d0';
-    if(snow)snow.style.display=on?'':'none';
-  }
-  window.__xmas={isOn:isOn,set:function(v){try{localStorage.setItem(KEY,v?'1':'0')}catch(e){}apply(!!v)}};
-  try{build();apply(isOn())}catch(e){}
+  function apply(theme){const cfg=THEMES[theme]||THEMES.christmas;document.body.dataset.theme=theme;const xmas=document.getElementById('xmasCss');if(xmas)xmas.disabled=theme!=='christmas';const logo=document.getElementById('logo');if(logo)logo.textContent=cfg.logo;const auth=document.querySelector('.authcard .logo');if(auth)auth.textContent=cfg.auth;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=cfg.color;makeDecor(theme)}
+  function set(theme){if(!THEMES[theme])return;try{localStorage.setItem(KEY,theme)}catch(e){}apply(theme)}
+  window.__xmas={get,isOn:()=>get()==='christmas',set:v=>set(typeof v==='string'?v:(v?'christmas':'classic'))};
+  try{apply(get())}catch(e){}
 })();
 </script>
 <script>
