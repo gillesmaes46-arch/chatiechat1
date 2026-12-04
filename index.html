@@ -73,7 +73,7 @@ body.hasbar{padding-top:56px}body.hasbar .app{height:min(820px,calc(100vh - 100p
 /* ===== 🎄 KERSTTHEMA ===== */
 :root{--blue:#c0262d;--blue2:#fdecec;--ink:#1f2a22;--muted:#7d706a;--line:#efe0da;--xgreen:#165b33;--xred:#c0262d;--xgold:#f2c14e}
 body{background:radial-gradient(circle at 10% 8%,#fde3df 0,transparent 36%),radial-gradient(circle at 92% 92%,#d9efe0 0,transparent 34%),#fbf6f0}
-.app{border-color:#ecd9d0;box-shadow:0 28px 90px #6b1d1f26;position:relative}
+.app{border-color:#ecd9d0;box-shadow:0 28px 90px #6b1d1f26;position:relative;z-index:1}
 .top{background:linear-gradient(90deg,#134d2b,#1c7a45 55%,#134d2b);color:#fff;border-bottom:0;position:relative;padding-bottom:6px}
 .bear{background:#ffffff2b}
 .dot{background:var(--xgold);box-shadow:0 0 0 5px #f2c14e40}
@@ -112,7 +112,7 @@ body{background:radial-gradient(circle at 10% 8%,#fde3df 0,transparent 36%),radi
 #maint{background:radial-gradient(circle at 20% 15%,#fde3df 0,transparent 40%),radial-gradient(circle at 85% 90%,#d9efe0 0,transparent 35%),#fbf6f0}
 .rep,.row,.srow,.chk{border-top-color:#f1e5df}
 .field input:focus{border-color:#e39a9d}
-#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #snow i{position:absolute;top:-24px;color:#fff;font-style:normal;text-shadow:0 0 4px #8ba6c4,0 0 2px #8ba6c4;animation:xfall linear infinite;will-change:transform}
 @keyframes xfall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#snow{display:none}.top::after{animation:none}}
